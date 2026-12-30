@@ -192,11 +192,6 @@ input[type=color]::-webkit-color-swatch { border:none; border-radius:5px }
 .btn:hover,.mgr-item .save:hover { background:#ffb16e; color:#201307 }
 .toast { position:fixed; bottom:26px; left:50%; transform:translateX(-50%); z-index:200; box-shadow:0 6px 26px #0006; color:var(--text); background:#282d37; border:1px solid #444a57; border-radius:12px; padding:12px 20px; opacity:0; pointer-events:none; transition:opacity .2s; font-size:14px }
 .toast.show { opacity:1 }
-#emoji-picker-popup { max-width:calc(100vw - 20px); max-height:calc(100dvh - 20px); overflow:auto }
-.emoji-cat-tabs,.emoji-picker { display:grid; grid-template-columns:repeat(7,1fr); gap:3px }
-.emoji-cat-tabs { padding-bottom:6px; border-bottom:1px solid var(--border-light); margin-bottom:6px }
-.emoji-picker button,.emoji-cat-tab { min-height:33px; border-radius:7px; font-size:18px }
-.emoji-cat-tab.active { background:#ff9f5626; color:var(--accent) }
 @media (min-width:1001px) and (max-height:800px) {
   .top-bar { height:64px }
   .month-nav { margin-bottom:14px }
@@ -289,6 +284,112 @@ input[type=color]::-webkit-color-swatch { border:none; border-radius:5px }
 @media (prefers-reduced-motion:reduce) { * { transition:none!important } }
 
 
+/* Calendar navigation */
+header {
+  background:radial-gradient(ellipse 42% 180% at 10% -55%,#17656750,transparent),
+    radial-gradient(ellipse 55% 210% at 55% 130%,#44206b42,transparent),
+    linear-gradient(110deg,#121c25,#191928 64%,#131822);
+  border-bottom-color:#303044;
+}
+.tab-pill {
+  height:44px; align-self:center; padding:0 15px 0 9px; gap:9px;
+  color:color-mix(in srgb,var(--tint) 62%,white); border:1px solid transparent;
+  border-radius:14px; font-weight:600;
+}
+.tabs-scroll { gap:8px }
+.tab-pill:not(.active) { background:color-mix(in srgb,var(--tint) 7%,transparent); border-color:color-mix(in srgb,var(--tint) 14%,transparent) }
+.tab-pill:not(.active):hover { background:color-mix(in srgb,var(--tint) 15%,transparent) }
+.tab-symbol {
+  width:29px; height:29px; display:grid; place-items:center; flex:none;
+  color:var(--tint); background:color-mix(in srgb,var(--tint) 13%,transparent); border-radius:9px;
+}
+.tab-pill .icon { width:19px; height:19px }
+.tab-pill:hover { background:color-mix(in srgb,var(--tint) 9%,transparent); color:white }
+.tab-pill.active {
+  background:linear-gradient(112deg,color-mix(in srgb,var(--tint) 23%,#141925),color-mix(in srgb,var(--tint) 8%,#181b28));
+  border-color:color-mix(in srgb,var(--tint) 45%,transparent); color:#f8fffe;
+  box-shadow:inset 0 1px 0 #ffffff0f,0 3px 14px color-mix(in srgb,var(--tint) 7%,transparent);
+}
+.tab-pill.active:after { display:none }
+.active .tab-symbol { background:var(--tint); color:#131b23 }
+.tab-add { color:#c2baf4; border-color:#4b4760; background:#b196ff0a }
+.files [data-icon=download] .icon { color:#61dfc7 }
+.files [data-icon=upload] .icon { color:#b79eff }
+@media (max-width:800px) {
+  .tab-pill { padding:0 8px; height:37px; gap:5px; font-size:12px; border-radius:11px }
+  .tabs-scroll { gap:2px }
+  .tab-symbol { width:21px; height:23px; border-radius:6px; background:none }
+  .tab-pill .icon { width:16px; height:16px }
+}
+/* Icon selection */
+.icon-field,.activity-symbol {
+  flex:none; color:color-mix(in srgb,var(--tone) 78%,white); border-radius:10px;
+  background:color-mix(in srgb,var(--tone) 12%,#151721);
+  border:1px solid color-mix(in srgb,var(--tone) 30%,transparent);
+  display:grid; place-items:center; width:46px; height:42px;
+}
+.icon-field:hover { border-color:var(--tone); color:var(--tone) }
+#emoji-picker-popup {
+  margin:auto; padding:0; color:var(--text); background:#191c25; width:min(514px,calc(100vw - 24px));
+  border-radius:22px; border:1px solid #3a3f51; max-width:100%; max-height:calc(100dvh - 26px);
+  box-shadow:0 20px 70px #0009; scrollbar-width:thin;
+}
+#emoji-picker-popup::backdrop { background:#060912ad; backdrop-filter:blur(4px) }
+.icon-browser { padding:22px }
+.icon-browser .modal-header { margin-bottom:14px }
+.icon-browser .modal-header .icon { color:#b6a4ff }
+.icon-search { display:flex; align-items:center; padding:0 12px; background:var(--bg-input); border:1px solid var(--border-light); border-radius:11px; color:var(--text-dim) }
+.icon-search:focus-within { border-color:#ad9aff }
+#icon-search { background:transparent; color:var(--text); border:none; outline:none }
+.emoji-cat-tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:15px 0 19px }
+.emoji-cat-tab {
+  background:#242835; border:1px solid transparent; font-size:13px;
+  padding:8px 0; gap:6px; font-weight:550; color:#d5d9e3;
+}
+.emoji-cat-tab .icon { color:var(--tint); width:17px }
+.emoji-cat-tab:hover,.emoji-cat-tab[aria-pressed=true],.emoji-picker button:hover,.emoji-picker button[aria-pressed=true] {
+  border-color:color-mix(in srgb,var(--tint) 61%,transparent);
+  background:color-mix(in srgb,var(--tint) 14%,#161922);
+  color:var(--tint);
+}
+.icon-subhead { display:flex; align-items:center; gap:9px; margin-bottom:10px; font-size:14px; font-weight:600 }
+.icon-count { border-radius:7px; color:#c5ccde; background:#2c303e; padding:1px 7px; font-size:12px }
+.emoji-picker { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:7px; max-height:330px; padding:3px; margin:-3px; overflow:auto; scrollbar-width:thin }
+.emoji-picker button {
+  aspect-ratio:1.08; color:color-mix(in srgb,var(--tint) 77%,white);
+  border:1px solid #303441; background:#212530; border-radius:12px;
+}
+.emoji-picker .icon { width:24px; height:24px; stroke-width:1.75 }
+.emoji-picker .no-entries { grid-column:1/-1 }
+@media (max-width:500px) {
+  .icon-browser { padding:14px }
+  .emoji-cat-tab { flex-direction:column; gap:3px; font-size:11px; padding:6px 0 }
+  .emoji-picker { grid-template-columns:repeat(6,minmax(0,1fr)); gap:5px }
+  .emoji-picker .icon { width:21px; height:21px }
+}
+/* Activity selector */
+#add-item,#activity-options button {
+  display:flex; justify-content:space-between; color:var(--text); font-size:14px;
+  min-height:42px; padding:5px 10px 5px 6px; gap:7px; text-align:left;
+}
+#add-item { min-width:0; flex:0 0 42%; background:var(--bg-input); border:1px solid var(--border-light) }
+#add-item>.icon { transform:rotate(90deg); width:15px; color:var(--text-dim) }
+#add-item:hover,#add-item:has(+ :popover-open) { border-color:var(--accent) }
+.selection { display:flex; gap:8px; align-items:center; min-width:0 }
+.activity-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.activity-symbol { width:29px; height:29px; border:none; border-radius:8px }
+#activity-options {
+  position:fixed; margin:0; inset:auto; padding:5px; color:var(--text); background:#202430;
+  border:1px solid #404455; border-radius:14px; box-shadow:0 14px 36px #0009; scrollbar-width:thin;
+}
+#activity-options button { width:100%; border:1px solid transparent }
+#activity-options .activity-name { white-space:normal; overflow-wrap:anywhere }
+#activity-options button>.icon { visibility:hidden; color:var(--accent); width:16px }
+#activity-options button[aria-selected=true]>.icon { visibility:visible }
+#activity-options button:is(:hover,:focus) { background:#ffffff0b; outline:none; border-color:#ffffff18 }
+@media (max-width:680px) { #add-item { width:100%; flex:auto } }
+
+
 </style>
 </head>
 <body>
@@ -358,7 +459,18 @@ input[type=color]::-webkit-color-swatch { border:none; border-radius:5px }
 </div>
 
 <!-- ═══════════ EMOJI PICKER (global) ═══════════ -->
-<div id="emoji-picker-popup" style="display:none;position:fixed;z-index:300;background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius);padding:8px;box-shadow:0 10px 40px rgba(0,0,0,0.5);width:280px;" onclick="event.stopPropagation()"></div>
+<dialog id="emoji-picker-popup" aria-labelledby="icon-heading">
+  <div class="icon-browser">
+    <div class="modal-header">
+      <h2 id="icon-heading" data-icon="spark">Izvēlies ikonu</h2>
+      <button type="button" class="modal-close" data-icon="close" title="Aizvērt" onclick="picker.close()" autofocus></button>
+    </div>
+    <label class="icon-search" data-icon="search"><input autocomplete="off" type="search" id="icon-search" aria-label="Meklēt ikonu" placeholder="Meklēt ikonu…"></label>
+    <div class="emoji-cat-tabs"></div>
+    <div class="icon-subhead" aria-live="polite"><span class="icon-group"></span><span class="icon-count"></span></div>
+    <div class="emoji-picker"></div>
+  </div>
+</dialog>
 
 <!-- ═══════════ TOAST ═══════════ -->
 <div class="toast" role="status" id="toast"></div>
@@ -513,6 +625,7 @@ function getActiveItems() {
 // Inline icons keep the calendar usable offline. Stored symbols stay editable as entered.
 const paths = {
   left:'M15 5l-7 7 7 7', right:'M9 5l7 7-7 7', close:'M6 6l12 12M6 18L18 6',
+  search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0zm-2 5 6 6',
   plus:'M12 5v14M5 12h14', check:'m4 12 5 5L20 6',
   download:'M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4',
   upload:'M12 15V3m-5 5 5-5 5 5M4 15v4q0 2 2 2h12q2 0 2-2v-4',
@@ -521,44 +634,244 @@ const paths = {
   pulse:'M2 12h5l3-9 4 18 3-9h5', edit:'m4 15 12-12q1-1 2 0l3 3q1 1 0 2L9 20l-6 1Zm10-10 5 5',
   trash:'M3 6h18M9 6V3h6v3m-10 0 1 14q0 1 2 1h8q2 0 2-1l1-14m-9 4v7m4-7v7',
   sliders:'M3 7h3m5 0h10M3 17h10m5 0h3M6 7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M13 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0',
-  gym:'m3 9 6-6 2 2-6 6zM13 19l6-6 2 2-6 6zM8 8l8 8M2 6l4-4m12 20 4-4M4 4 2.5 2.5M20 20l1.5 1.5',
-  heart:'M12 21 3.8 13C-2 6 6.7 0 12 6.5 17.3 0 26 6 20.2 13Z',
-  health:'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M8 12h8M12 8v8',
-  home:'M3 10 12 2l9 8v11h-6v-8H9v8H3Z',
-  apple:'M12 8C1 1 1 15 7 21q2 1 5 0 3 1 5 0C23 15 23 1 12 8ZM12 8Q12 2 17 2M12 8 9 4',
-  bars:'M4 20V10h3v10zm7 0V4h3v16zm7 0V8h3v12z',
-  brain:'M12 5C11 1 5 1 5 7c-3 1-4 5-1.6 7-1 4 2 6 4 6 2 3 4.6 1 4.6-1zm0 0c1-4 7-4 7 2 3 1 4 5 1.6 7 1 4-2 6-4 6-2 3-4.6 1-4.6-1M5 7q0 2 2 2m12-2q0 2-2 2M8 16q0-3 4-3m4 3q0-3-4-3',
-  steak:'M3 13Q1 8 6 5C11 1 21 3 21 9q0 4-5 5l-3 1q-2 5-6 4t-4-6ZM3 12v4q1 6 6 6 4 0 6-5 6-1 6-6V9M7 9a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
-  yoga:'M10 5a2 2 0 1 0 4 0 2 2 0 1 0-4 0M2 9l7 1h6l7-1m-10 1v5l-5 6m5-6 5 6',
-  book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',
-  laptop:'M4 16V5q0-1 1-1h14q1 0 1 1v11ZM4 16l-3 4h22l-3-4m-10-6 1-1m3 2-1 1',
-  moon:'M21 14A9 9 0 1 1 10 3a8 8 0 0 0 11 11Z',
-  food:'M3 3v6q0 3 4 3t4-3V3M7 3v18m13 0V3q-5 3-5 11h5',
-  smile:'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M9 10h.2m5.6 0h.2M8 14q4 5 8 0',
-  work:'M5 7h14q2 0 2 2v9q0 2-2 2H5q-2 0-2-2V9q0-2 2-2ZM9 7V4h6v3M3 12q9 4 18 0M12 13v3',
-  game:'M8 6h8q4 0 5 6l1 5q0 5-6-1H8q-6 6-6 1l1-5q1-6 5-6ZM6 11h4m-2-2v4m7-1h.1M18 10h.1',
-  star:'m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',
   spark:'m10 4 2.5 6.5L19 13l-6.5 2.5L10 22l-2.5-6.5L1 13l6.5-2.5zM19 2v6m-3-3h6',
-  bolt:'M14 2 4 14h7l-1 8 10-12h-7z', drop:'M12 2Q5 11 5 15a7 7 0 0 0 14 0Q19 11 12 2Z',
-  scales:'M3 7q0-4 4-4h10q4 0 4 4v10q0 4-4 4H7q-4 0-4-4ZM8 8q4-3 8 0l-2 4h-4Zm4 4 1-3',
-  run:'M14 4a2 2 0 1 0 4 0 2 2 0 1 0-4 0M5 11l3-4 5 1 3 4h5m-8-4-3 7 5 2 1 5m-6-7-3 4H2',
-  target:'M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0M8 12a4 4 0 1 0 8 0 4 4 0 0 0-8 0',
-  music:'M9 18V5l12-2v13M9 18a3 3 0 1 0-6 0 3 3 0 1 0 6 0m12-2a3 3 0 1 0-6 0 3 3 0 1 0 6 0'
 };
 function icon(key) {
   return `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[key]}"/></svg>`;
 }
-const glyphs = {
-  '💪':'gym','🏋':'gym','💕':'heart','❤️':'heart','❤':'heart','🤍':'heart','💖':'heart','🧠':'brain',
-  '🥩':'steak','🤸':'yoga','🧘':'yoga','📚':'book','📖':'book','💻':'laptop','🌙':'moon','😴':'moon',
-  '🍽':'food','😊':'smile','💼':'work','🎮':'game','🎉':'spark','✨':'spark','⭐':'star','⚡':'bolt',
-  '💧':'drop','⚖':'scales','🏃':'run','🎯':'target','🎵':'music','📅':'calendar','✅':'check',
-  '🍎':'apple','🏠':'home','📊':'bars'
+/* Tabler Icons 3.34.1 — https://github.com/tabler/tabler-icons
+MIT License
+
+Copyright (c) 2020-2024 Paweł Kuna
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+// Existing symbols are stable storage keys. The catalogue only changes how they look.
+const catalogue = [{"title":"Sports","tint":"#55e4af","items":[["🏋️","barbell","Svarcelšana"],["🏃","run","Skriešana"],["🤸","gymnastics","Vingrošana"],["🧘","yoga","Joga"],["🚴","bike","Velosipēds"],["🏊","swimming","Peldēšana"],["🚶","walk","Pastaiga"],["💪","weight","Treniņš"],["🏀","ball-basketball","Basketbols"],["⚽","ball-football","Futbols"],["🎾","ball-tennis","Teniss"],["🏐","ball-volleyball","Volejbols"],["✊","hand-grab","Spēks"],["🥋","karate","Cīņas sports"],["🧗","mountain","Kāpšana"],["🏌️","golf","Golfs"],["🛹","skateboard","Skeitbords"],["🛼","roller-skating","Skrituļslidas"],["⛷️","ski-jumping","Slēpošana"],["🏂","snowboarding","Snovbords"],["🚣","kayak","Airēšana"],["🏇","horse","Jāšana"],["🤾","play-handball","Handbols"],["⛹️","play-basketball","Dribls"],["🎿","snowflake","Ziema"],["🤺","swords","Paukošana"],["🏄","beach","Sērfošana"],["👟","treadmill","Skrejceļš"],["🪢","jump-rope","Lecamaukla"],["⚖️","scale","Svars"],["🏆","trophy","Sasniegumi"],["🏈","ball-american-football","Amerikāņu futbols"],["⚾","ball-baseball","Beisbols"],["🎳","ball-bowling","Boulings"],["🏓","ping-pong","Galda teniss"]]},{"title":"Uzturs","tint":"#ffb56a","items":[["🥩","meat","Proteīns"],["🍎","apple","Ābols"],["🥚","egg","Olas"],["🥗","salad","Salāti"],["🍲","bowl-spoon","Zupa"],["🍝","bowl-chopsticks","Nūdeles"],["💧","droplet","Ūdens"],["🍽️","tools-kitchen-2","Ēdienreize"],["🥛","milk","Piens"],["☕","coffee","Kafija"],["🍺","beer","Alus"],["🧃","cup","Dzēriens"],["🍊","lemon-2","Citrusaugļi"],["🍇","cherry","Augļi"],["🥑","avocado","Avokado"],["🧀","cheese","Siers"],["🍗","chef-hat-off","Vistas gaļa"],["🐟","fish","Zivis"],["🥐","bread","Maize"],["🍩","cookie","Saldumi"],["🍿","paper-bag","Uzkodas"],["🍕","pizza","Pica"],["🍔","burger","Burgers"],["🥟","dumpling","Pelmeņi"],["🥕","carrot","Dārzeņi"],["🍦","ice-cream","Saldējums"],["🍰","cake","Kūka"],["👨‍🍳","chef-hat","Gatavošana"]]},{"title":"Sajūtas","tint":"#ff839f","items":[["😊","mood-smile","Prieks"],["😂","mood-xd","Smiekli"],["🥰","mood-heart","Mīlestība"],["😎","sunglasses","Pārliecība"],["🤩","mood-spark","Sajūsma"],["😤","mood-annoyed","Neapmierinātība"],["😰","mood-nervous","Stress"],["🥺","mood-sad","Skumjas"],["😴","zzz","Nogurums"],["🤒","mood-sick","Slimība"],["😈","mood-tongue-wink","Blēņas"],["🤯","mood-surprised","Pārsteigums"],["🥳","confetti","Svētki"],["😡","mood-angry","Dusmas"],["😭","mood-cry","Asaras"],["🤔","mood-puzzled","Pārdomas"],["🫡","mood-check","Gatavība"],["😇","mood-happy","Labsajūta"],["🫠","mood-smile-dizzy","Apjukums"],["😐","mood-neutral","Neitrāli"],["😉","mood-wink","Smaids"]]},{"title":"Veselība","tint":"#56d8ef","items":[["❤️","heart","Veselība"],["💕","hearts","Attiecības"],["💔","heart-broken","Sirdssāpes"],["💖","heart-spark","Lieliski"],["🤍","heart-handshake","Atbalsts"],["💓","activity","Sirdsdarbība"],["🧠","brain","Prāts"],["🫁","lungs","Elpošana"],["💊","pill","Vitamīni"],["🩺","stethoscope","Ārsts"],["🩹","bandage","Atveseļošanās"],["🦷","dental","Zobi"],["🛌","bed","Gulētiešana"],["🌙","moon","Miegs"],["🌅","sunrise","Rīts"],["🌇","sunset","Vakars"],["⏰","alarm","Modinātājs"],["🌱","plant","Izaugsme"],["🪷","flower","Meditācija"],["🌳","tree","Daba"],["👀","eye","Redze"]]},{"title":"Hobiji","tint":"#b49aff","items":[["🎮","device-gamepad-2","Spēles"],["🎵","music","Mūzika"],["📚","books","Mācības"],["📖","book","Lasīšana"],["🎨","palette","Gleznošana"],["🎬","movie","Filmas"],["🎤","microphone","Dziedāšana"],["🎧","headphones","Klausīšanās"],["📱","device-mobile","Telefons"],["💻","device-laptop","Programmēšana"],["🖥️","device-desktop","Dators"],["⌚","device-watch","Pulkstenis"],["📷","camera","Fotogrāfija"],["🔧","tool","Remonts"],["🛠️","tools","Darbnīca"],["🎁","gift","Dāvana"],["🎸","guitar-pick","Ģitāra"],["♟️","chess","Šahs"],["🧩","puzzle","Puzle"],["🎲","dice","Galda spēles"],["✏️","pencil","Zīmēšana"]]},{"title":"Dzīve","tint":"#74b3ff","items":[["🏠","home","Mājas"],["🚗","car","Auto"],["✈️","plane","Lidojums"],["🌍","world","Ceļošana"],["☀️","sun","Saule"],["📅","calendar-event","Kalendārs"],["📋","clipboard-list","Uzdevumi"],["🗂️","folders","Mapes"],["💼","briefcase","Darbs"],["🎓","school","Izglītība"],["👶","baby-carriage","Mazulis"],["👨‍👩‍👧‍👦","users-group","Ģimene"],["🐶","paw","Mājdzīvnieks"],["💰","wallet","Nauda"],["🗣️","messages","Sarunas"],["📞","phone","Zvani"],["🌹","calendar-heart","Randiņš"],["🛒","shopping-cart","Iepirkšanās"],["🧹","bucket-droplet","Uzkopšana"],["🚿","bath","Vanna"],["🧺","wash","Veļa"]]},{"title":"Simboli","tint":"#f88bd1","items":[["⭐","star","Zvaigzne"],["🔥","flame","Uguns"],["⚡","bolt","Enerģija"],["🎯","target","Mērķis"],["✅","circle-check","Paveikts"],["❌","circle-x","Izlaists"],["🌈","rainbow","Varavīksne"],["💯","percentage","Procenti"],["💥","boom","Trieciens"],["✨","sparkles","Mirdzums"],["🌟","sun-high","Spožums"],["🎉","balloon","Pasākums"],["🔴","circle","Sarkans"],["🟡","circle","Dzeltens"],["🟢","circle","Zaļš"],["🔵","circle","Zils"],["⚪","circle","Balts"],["🟠","circle","Oranžs"],["🟣","circle","Violets"],["⚫","circle","Melns"],["💎","diamond","Dimants"]]},{"title":"Plāni","tint":"#66ddc9","items":[["📊","chart-bar","Statistika"],["📈","trending-up","Pieaugums"],["📉","trending-down","Kritums"],["🗓️","calendar-week","Nedēļa"],["⏱️","stopwatch","Hronometrs"],["🔄","refresh","Atkārtošana"],["📝","notes","Piezīmes"],["🔍","search","Izpēte"],["🏷️","tag","Kategorija"],["💬","message-circle","Ziņa"],["🧮","calculator","Aprēķini"],["📌","pin","Atgādinājums"],["🔔","bell","Paziņojumi"],["💡","bulb","Ideja"],["🚀","rocket","Starts"],["⏳","hourglass","Laiks"],["🏁","flag-check","Noslēgums"],["📍","map-pin","Vieta"],["📩","mail","Pasts"],["🗝️","key","Atslēga"],["🔒","lock","Drošība"]]}];
+const shapes = {
+  "barbell": "<path d=\"M2 12h1\" /><path d=\"M6 8h-2a1 1 0 0 0 -1 1v6a1 1 0 0 0 1 1h2\" /><path d=\"M6 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1z\" /><path d=\"M9 12h6\" /><path d=\"M15 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1z\" /><path d=\"M18 8h2a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-2\" /><path d=\"M22 12h-1\" />",
+  "run": "<path d=\"M13 4m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /><path d=\"M4 17l5 1l.75 -1.5\" /><path d=\"M15 21l0 -4l-4 -3l1 -6\" /><path d=\"M7 12l0 -3l5 -1l3 3l3 1\" />",
+  "gymnastics": "<path d=\"M7 7a1 1 0 1 0 2 0a1 1 0 0 0 -2 0\" /><path d=\"M13 21l1 -9l7 -6\" /><path d=\"M3 11h6l5 1\" /><path d=\"M11.5 8.5l4.5 -3.5\" />",
+  "yoga": "<path d=\"M12 4m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /><path d=\"M4 20h4l1.5 -3\" /><path d=\"M17 20l-1 -5h-5l1 -7\" /><path d=\"M4 10l4 -1l4 -1l4 1.5l4 1.5\" />",
+  "bike": "<path d=\"M5 18m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /><path d=\"M19 18m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /><path d=\"M12 19l0 -4l-3 -3l5 -4l2 3l3 0\" /><path d=\"M17 5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />",
+  "swimming": "<path d=\"M16 9m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /><path d=\"M6 11l4 -2l3.5 3l-1.5 2\" /><path d=\"M3 16.75a2.4 2.4 0 0 0 1 .25a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 1 -.25\" />",
+  "walk": "<path d=\"M13 4m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /><path d=\"M7 21l3 -4\" /><path d=\"M16 21l-2 -4l-3 -3l1 -6\" /><path d=\"M6 12l2 -3l4 -1l3 3l3 1\" />",
+  "weight": "<path d=\"M2 17c0-3 1-9 3-13 1-2 2-2 4-2l3 2-1 3-3-1 1 7c1-2 4-3 6-2 2-3 6-2 7 1v5c-2 3-5 4-8 4H8c-3 0-5-2-6-4Zm7-4-1 2m7-4 2 2\"/>",
+  "ball-basketball": "<path d=\"M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /><path d=\"M5.65 5.65l12.7 12.7\" /><path d=\"M5.65 18.35l12.7 -12.7\" /><path d=\"M12 3a9 9 0 0 0 9 9\" /><path d=\"M3 12a9 9 0 0 1 9 9\" />",
+  "ball-football": "<path d=\"M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /><path d=\"M12 7l4.76 3.45l-1.76 5.55h-6l-1.76 -5.55z\" /><path d=\"M12 7v-4m3 13l2.5 3m-.74 -8.55l3.74 -1.45m-11.44 7.05l-2.56 2.95m.74 -8.55l-3.74 -1.45\" />",
+  "ball-tennis": "<path d=\"M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /><path d=\"M6 5.3a9 9 0 0 1 0 13.4\" /><path d=\"M18 5.3a9 9 0 0 0 0 13.4\" />",
+  "ball-volleyball": "<path d=\"M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /><path d=\"M12 12a8 8 0 0 0 8 4\" /><path d=\"M7.5 13.5a12 12 0 0 0 8.5 6.5\" /><path d=\"M12 12a8 8 0 0 0 -7.464 4.928\" /><path d=\"M12.951 7.353a12 12 0 0 0 -9.88 4.111\" /><path d=\"M12 12a8 8 0 0 0 -.536 -8.928\" /><path d=\"M15.549 15.147a12 12 0 0 0 1.38 -10.611\" />",
+  "hand-grab": "<path d=\"M8 11v-3.5a1.5 1.5 0 0 1 3 0v2.5\" /><path d=\"M11 9.5v-3a1.5 1.5 0 0 1 3 0v3.5\" /><path d=\"M14 7.5a1.5 1.5 0 0 1 3 0v2.5\" /><path d=\"M17 9.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7l-.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47\" />",
+  "karate": "<path d=\"M18 4m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /><path d=\"M3 9l4.5 1l3 2.5\" /><path d=\"M13 21v-8l3 -5.5\" /><path d=\"M8 4.5l4 2l4 1l4 3.5l-2 3.5\" />",
+  "mountain": "<path d=\"M3 20h18l-6.921 -14.612a2.3 2.3 0 0 0 -4.158 0l-6.921 14.612z\" /><path d=\"M7.5 11l2 2.5l2.5 -2.5l2 3l2.5 -2\" />",
+  "golf": "<path d=\"M12 18v-15l7 4l-7 4\" /><path d=\"M9 17.67c-.62 .36 -1 .82 -1 1.33c0 1.1 1.8 2 4 2s4 -.9 4 -2c0 -.5 -.38 -.97 -1 -1.33\" />",
+  "skateboard": "<path d=\"M7 15m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /><path d=\"M17 15m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /><path d=\"M3 9a2 1 0 0 0 2 1h14a2 1 0 0 0 2 -1\" />",
+  "roller-skating": "<path d=\"M5.905 5h3.418a1 1 0 0 1 .928 .629l1.143 2.856a3 3 0 0 0 2.207 1.83l4.717 .926a2.084 2.084 0 0 1 1.682 2.045v.714a1 1 0 0 1 -1 1h-13.895a1 1 0 0 1 -1 -1.1l.8 -8a1 1 0 0 1 1 -.9z\" /><path d=\"M8 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /><path d=\"M16 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" />",
+  "ski-jumping": "<path d=\"M11 3a1 1 0 1 0 2 0a1 1 0 0 0 -2 0\" /><path d=\"M17 17.5l-5 -4.5v-6l5 4\" /><path d=\"M7 17.5l5 -4.5\" /><path d=\"M15.103 21.58l6.762 -14.502a2 2 0 0 0 -.968 -2.657\" /><path d=\"M8.897 21.58l-6.762 -14.503a2 2 0 0 1 .968 -2.657\" /><path d=\"M7 11l5 -4\" />",
+  "snowboarding": "<path d=\"M15 3a1 1 0 1 0 2 0a1 1 0 0 0 -2 0\" /><path d=\"M7 19l4 -2.5l-.5 -1.5\" /><path d=\"M16 21l-1 -6l-4.5 -3l3.5 -6\" /><path d=\"M7 9l1.5 -3h5.5l2 4l3 1\" /><path d=\"M3 17c.399 1.154 .899 1.805 1.5 1.951c6 1.464 10.772 2.262 13.5 2.927c1.333 .325 2.333 0 3 -.976\" />",
+  "kayak": "<path d=\"M6.414 6.414a2 2 0 0 0 0 -2.828l-1.414 -1.414l-2.828 2.828l1.414 1.414a2 2 0 0 0 2.828 0z\" /><path d=\"M17.586 17.586a2 2 0 0 0 0 2.828l1.414 1.414l2.828 -2.828l-1.414 -1.414a2 2 0 0 0 -2.828 0z\" /><path d=\"M6.5 6.5l11 11\" /><path d=\"M22 2.5c-9.983 2.601 -17.627 7.952 -20 19.5c9.983 -2.601 17.627 -7.952 20 -19.5z\" /><path d=\"M6.5 12.5l5 5\" /><path d=\"M12.5 6.5l5 5\" />",
+  "horse": "<path d=\"M7 10l-.85 8.507a1.357 1.357 0 0 0 1.35 1.493h.146a2 2 0 0 0 1.857 -1.257l.994 -2.486a2 2 0 0 1 1.857 -1.257h1.292a2 2 0 0 1 1.857 1.257l.994 2.486a2 2 0 0 0 1.857 1.257h.146a1.37 1.37 0 0 0 1.364 -1.494l-.864 -9.506h-8c0 -3 -3 -5 -6 -5l-3 6l2 2l3 -2z\" /><path d=\"M22 14v-2a3 3 0 0 0 -3 -3\" />",
+  "play-handball": "<path d=\"M13 21l3.5 -2l-4.5 -4l2 -4.5\" /><path d=\"M7 6l2 4l5 .5l4 2.5l2.5 3\" /><path d=\"M4 20l5 -1l1.5 -2\" /><path d=\"M15 7a1 1 0 1 0 2 0a1 1 0 0 0 -2 0\" /><path d=\"M9.5 5a.5 .5 0 1 0 0 -1a.5 .5 0 0 0 0 1z\" fill=\"currentColor\" />",
+  "play-basketball": "<path d=\"M10 4a1 1 0 1 0 2 0a1 1 0 0 0 -2 0\" /><path d=\"M5 21l3 -3l.75 -1.5\" /><path d=\"M14 21v-4l-4 -3l.5 -6\" /><path d=\"M5 12l1 -3l4.5 -1l3.5 3l4 1\" /><path d=\"M18.5 16a.5 .5 0 1 0 0 -1a.5 .5 0 0 0 0 1z\" fill=\"currentColor\" />",
+  "snowflake": "<path d=\"M10 4l2 1l2 -1\" /><path d=\"M12 2v6.5l3 1.72\" /><path d=\"M17.928 6.268l.134 2.232l1.866 1.232\" /><path d=\"M20.66 7l-5.629 3.25l.01 3.458\" /><path d=\"M19.928 14.268l-1.866 1.232l-.134 2.232\" /><path d=\"M20.66 17l-5.629 -3.25l-2.99 1.738\" /><path d=\"M14 20l-2 -1l-2 1\" /><path d=\"M12 22v-6.5l-3 -1.72\" /><path d=\"M6.072 17.732l-.134 -2.232l-1.866 -1.232\" /><path d=\"M3.34 17l5.629 -3.25l-.01 -3.458\" /><path d=\"M4.072 9.732l1.866 -1.232l.134 -2.232\" /><path d=\"M3.34 7l5.629 3.25l2.99 -1.738\" />",
+  "swords": "<path d=\"M21 3v5l-11 9l-4 4l-3 -3l4 -4l9 -11z\" /><path d=\"M5 13l6 6\" /><path d=\"M14.32 17.32l3.68 3.68l3 -3l-3.365 -3.365\" /><path d=\"M10 5.5l-2 -2.5h-5v5l3 2.5\" />",
+  "beach": "<path d=\"M17.553 16.75a7.5 7.5 0 0 0 -10.606 0\" /><path d=\"M18 3.804a6 6 0 0 0 -8.196 2.196l10.392 6a6 6 0 0 0 -2.196 -8.196z\" /><path d=\"M16.732 10c1.658 -2.87 2.225 -5.644 1.268 -6.196c-.957 -.552 -3.075 1.326 -4.732 4.196\" /><path d=\"M15 9l-3 5.196\" /><path d=\"M3 19.25a2.4 2.4 0 0 1 1 -.25a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 1 .25\" />",
+  "treadmill": "<path d=\"M10 3a1 1 0 1 0 2 0a1 1 0 0 0 -2 0\" /><path d=\"M3 14l4 1l.5 -.5\" /><path d=\"M12 18v-3l-3 -2.923l.75 -5.077\" /><path d=\"M6 10v-2l4 -1l2.5 2.5l2.5 .5\" /><path d=\"M21 22a1 1 0 0 0 -1 -1h-16a1 1 0 0 0 -1 1\" /><path d=\"M18 21l1 -11l2 -1\" />",
+  "jump-rope": "<path d=\"M6 14v-6a3 3 0 1 1 6 0v8a3 3 0 0 0 6 0v-6\" /><path d=\"M16 3m0 2a2 2 0 0 1 2 -2h0a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h0a2 2 0 0 1 -2 -2z\" /><path d=\"M4 14m0 2a2 2 0 0 1 2 -2h0a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h0a2 2 0 0 1 -2 -2z\" />",
+  "scale": "<path d=\"M7 20l10 0\" /><path d=\"M6 6l6 -1l6 1\" /><path d=\"M12 3l0 17\" /><path d=\"M9 12l-3 -6l-3 6a3 3 0 0 0 6 0\" /><path d=\"M21 12l-3 -6l-3 6a3 3 0 0 0 6 0\" />",
+  "trophy": "<path d=\"M8 21l8 0\" /><path d=\"M12 17l0 4\" /><path d=\"M7 4l10 0\" /><path d=\"M17 4v8a5 5 0 0 1 -10 0v-8\" /><path d=\"M5 9m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /><path d=\"M19 9m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" />",
+  "ball-american-football": "<path d=\"M15 9l-6 6\" /><path d=\"M10 12l2 2\" /><path d=\"M12 10l2 2\" /><path d=\"M8 21a5 5 0 0 0 -5 -5\" /><path d=\"M16 3c-7.18 0 -13 5.82 -13 13a5 5 0 0 0 5 5c7.18 0 13 -5.82 13 -13a5 5 0 0 0 -5 -5\" /><path d=\"M16 3a5 5 0 0 0 5 5\" />",
+  "ball-baseball": "<path d=\"M5.636 18.364a9 9 0 1 0 12.728 -12.728a9 9 0 0 0 -12.728 12.728z\" /><path d=\"M12.495 3.02a9 9 0 0 1 -9.475 9.475\" /><path d=\"M20.98 11.505a9 9 0 0 0 -9.475 9.475\" /><path d=\"M9 9l2 2\" /><path d=\"M13 13l2 2\" /><path d=\"M11 7l2 1\" /><path d=\"M7 11l1 2\" /><path d=\"M16 11l1 2\" /><path d=\"M11 16l2 1\" />",
+  "ball-bowling": "<path d=\"M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /><path d=\"M11 9l0 .01\" /><path d=\"M15 8l0 .01\" /><path d=\"M14 12l0 .01\" />",
+  "ping-pong": "<path d=\"M12.718 20.713a7.64 7.64 0 0 1 -7.48 -12.755l.72 -.72a7.643 7.643 0 0 1 9.105 -1.283l2.387 -2.345a2.08 2.08 0 0 1 3.057 2.815l-.116 .126l-2.346 2.387a7.644 7.644 0 0 1 -1.052 8.864\" /><path d=\"M14 18m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /><path d=\"M9.3 5.3l9.4 9.4\" />",
+  "meat": "<path d=\"M13.62 8.382l1.966 -1.967a2 2 0 1 1 3.414 -1.415a2 2 0 1 1 -1.413 3.414l-1.82 1.821\" /><path d=\"M5.904 18.596c2.733 2.734 5.9 4 7.07 2.829c1.172 -1.172 -.094 -4.338 -2.828 -7.071c-2.733 -2.734 -5.9 -4 -7.07 -2.829c-1.172 1.172 .094 4.338 2.828 7.071z\" /><path d=\"M7.5 16l1 1\" /><path d=\"M12.975 21.425c3.905 -3.906 4.855 -9.288 2.121 -12.021c-2.733 -2.734 -8.115 -1.784 -12.02 2.121\" />",
+  "apple": "<path d=\"M4 11.319c0 3.102 .444 5.319 2.222 7.978c1.351 1.797 3.156 2.247 5.08 .988c.426 -.268 .97 -.268 1.397 0c1.923 1.26 3.728 .809 5.079 -.988c1.778 -2.66 2.222 -4.876 2.222 -7.977c0 -2.661 -1.99 -5.32 -4.444 -5.32c-1.267 0 -2.41 .693 -3.22 1.44a.5 .5 0 0 1 -.672 0c-.809 -.746 -1.953 -1.44 -3.22 -1.44c-2.454 0 -4.444 2.66 -4.444 5.319\" /><path d=\"M7 12c0 -1.47 .454 -2.34 1.5 -3\" /><path d=\"M12 7c0 -1.2 .867 -4 3 -4\" />",
+  "egg": "<path d=\"M19 14.083c0 4.154 -2.966 6.74 -7 6.917c-4.2 0 -7 -2.763 -7 -6.917c0 -5.538 3.5 -11.09 7 -11.083c3.5 .007 7 5.545 7 11.083z\" />",
+  "salad": "<path d=\"M4 11h16a1 1 0 0 1 1 1v.5c0 1.5 -2.517 5.573 -4 6.5v1a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-1c-1.687 -1.054 -4 -5 -4 -6.5v-.5a1 1 0 0 1 1 -1z\" /><path d=\"M18.5 11c.351 -1.017 .426 -2.236 .5 -3.714v-1.286h-2.256c-2.83 0 -4.616 .804 -5.64 2.076\" /><path d=\"M5.255 11.008a12.204 12.204 0 0 1 -.255 -2.008v-1h1.755c.98 0 1.801 .124 2.479 .35\" /><path d=\"M8 8l1 -4l4 2.5\" /><path d=\"M13 11v-.5a2.5 2.5 0 1 0 -5 0v.5\" />",
+  "bowl-spoon": "<path d=\"M4 11h16a1 1 0 0 1 1 1v.5c0 1.5 -2.517 5.573 -4 6.5v1a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-1c-1.687 -1.054 -4 -5 -4 -6.5v-.5a1 1 0 0 1 1 -1z\" /><path d=\"M8 7c1.657 0 3 -.895 3 -2s-1.343 -2 -3 -2s-3 .895 -3 2s1.343 2 3 2\" /><path d=\"M11 5h9\" />",
+  "bowl-chopsticks": "<path d=\"M4 11h16a1 1 0 0 1 1 1v.5c0 1.5 -2.517 5.573 -4 6.5v1a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-1c-1.687 -1.054 -4 -5 -4 -6.5v-.5a1 1 0 0 1 1 -1z\" /><path d=\"M19 7l-14 1\" /><path d=\"M19 2l-14 3\" />",
+  "droplet": "<path d=\"M7.502 19.423c2.602 2.105 6.395 2.105 8.996 0c2.602 -2.105 3.262 -5.708 1.566 -8.546l-4.89 -7.26c-.42 -.625 -1.287 -.803 -1.936 -.397a1.376 1.376 0 0 0 -.41 .397l-4.893 7.26c-1.695 2.838 -1.035 6.441 1.567 8.546z\" />",
+  "tools-kitchen-2": "<path d=\"M19 3v12h-5c-.023 -3.681 .184 -7.406 5 -12zm0 12v6h-1v-3m-10 -14v17m-3 -17v3a3 3 0 1 0 6 0v-3\" />",
+  "milk": "<path d=\"M8 6h8v-2a1 1 0 0 0 -1 -1h-6a1 1 0 0 0 -1 1v2z\" /><path d=\"M16 6l1.094 1.759a6 6 0 0 1 .906 3.17v8.071a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-8.071a6 6 0 0 1 .906 -3.17l1.094 -1.759\" /><path d=\"M12 16m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /><path d=\"M10 10h4\" />",
+  "coffee": "<path d=\"M3 14c.83 .642 2.077 1.017 3.5 1c1.423 .017 2.67 -.358 3.5 -1c.83 -.642 2.077 -1.017 3.5 -1c1.423 -.017 2.67 .358 3.5 1\" /><path d=\"M8 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2\" /><path d=\"M12 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2\" /><path d=\"M3 10h14v5a6 6 0 0 1 -6 6h-2a6 6 0 0 1 -6 -6v-5z\" /><path d=\"M16.746 16.726a3 3 0 1 0 .252 -5.555\" />",
+  "beer": "<path d=\"M9 21h6a1 1 0 0 0 1 -1v-3.625c0 -1.397 .29 -2.775 .845 -4.025l.31 -.7c.556 -1.25 .845 -2.253 .845 -3.65v-4a1 1 0 0 0 -1 -1h-10a1 1 0 0 0 -1 1v4c0 1.397 .29 2.4 .845 3.65l.31 .7a9.931 9.931 0 0 1 .845 4.025v3.625a1 1 0 0 0 1 1z\" /><path d=\"M6 8h12\" />",
+  "cup": "<path d=\"M5 11h14v-3h-14z\" /><path d=\"M17.5 11l-1.5 10h-8l-1.5 -10\" /><path d=\"M6 8v-1a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v1\" /><path d=\"M15 5v-2\" />",
+  "lemon-2": "<path d=\"M18 4a2 2 0 0 1 1.185 3.611c1.55 2.94 .873 6.917 -1.892 9.682c-2.765 2.765 -6.743 3.442 -9.682 1.892a2 2 0 1 1 -2.796 -2.796c-1.55 -2.94 -.873 -6.917 1.892 -9.682c2.765 -2.765 6.743 -3.442 9.682 -1.892a2 2 0 0 1 1.611 -.815z\" />",
+  "cherry": "<path d=\"M7.5 16.5m-3.5 0a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0\" /><path d=\"M17 18m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /><path d=\"M9 13c.366 -2 1.866 -3.873 4.5 -5.6\" /><path d=\"M17 15c-1.333 -2.333 -2.333 -5.333 -1 -9\" /><path d=\"M5 6c3.667 -2.667 7.333 -2.667 11 0c-3.667 2.667 -7.333 2.667 -11 0\" />",
+  "avocado": "<path d=\"M17.8 14.04a3.905 3.905 0 0 1 1.337 -2.075c1.195 -.985 1.816 -2.285 1.863 -3.902c-.047 -1.43 -.54 -2.626 -1.477 -3.586c-.96 -.938 -2.156 -1.43 -3.585 -1.477c-1.618 .047 -2.918 .668 -3.903 1.863c-.562 .68 -1.254 1.125 -2.074 1.336c-.938 .188 -1.828 .48 -2.672 .88c-.844 .398 -1.559 .878 -2.144 1.44c-1.43 1.501 -2.145 3.224 -2.145 5.169c0 1.946 .715 3.668 2.145 5.168c1.5 1.429 3.222 2.144 5.168 2.144c1.945 0 3.667 -.715 5.167 -2.145c.563 -.585 1.055 -1.3 1.477 -2.144c.398 -.844 .68 -1.723 .844 -2.637v-.035z\" /><path d=\"M10.87 10.036c-.942 .112 -1.794 .538 -2.556 1.278c-.74 .762 -1.166 1.614 -1.278 2.556c-.135 .92 .112 1.704 .74 2.354c.65 .628 1.435 .875 2.354 .74c.942 -.112 1.794 -.538 2.556 -1.278c.74 -.762 1.166 -1.614 1.278 -2.556c.135 -.92 -.112 -1.704 -.74 -2.354c-.65 -.628 -1.435 -.875 -2.354 -.74z\" />",
+  "cheese": "<path d=\"M4.519 20.008l16.481 -.008v-3.5a2 2 0 1 1 0 -4v-3.5h-16.722\" /><path d=\"M21 9l-9.385 -4.992c-2.512 .12 -4.758 1.42 -6.327 3.425c-1.423 1.82 -2.288 4.221 -2.288 6.854c0 2.117 .56 4.085 1.519 5.721\" /><path d=\"M15 13v.01\" /><path d=\"M8 13v.01\" /><path d=\"M11 16v.01\" />",
+  "chef-hat-off": "<path d=\"M7 14c-2-2-2-6 1-9 4-4 9-4 12-1s2 9-2 12c-3 2-6 1-8 0l-3 3a2 2 0 1 1-4-1 2 2 0 1 1 1-4l1 2zM13 6q3-2 5 0\"/>",
+  "fish": "<path d=\"M16.69 7.44a6.973 6.973 0 0 0 -1.69 4.56c0 1.747 .64 3.345 1.699 4.571\" /><path d=\"M2 9.504c7.715 8.647 14.75 10.265 20 2.498c-5.25 -7.761 -12.285 -6.142 -20 2.504\" /><path d=\"M18 11v.01\" /><path d=\"M11.5 10.5c-.667 1 -.667 2 0 3\" />",
+  "bread": "<path d=\"M18 4a3 3 0 0 1 2 5.235v8.765a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-8.764a3 3 0 0 1 1.824 -5.231h12.176v-.005z\" />",
+  "cookie": "<path d=\"M8 13v.01\" /><path d=\"M12 17v.01\" /><path d=\"M12 12v.01\" /><path d=\"M16 14v.01\" /><path d=\"M11 8v.01\" /><path d=\"M13.148 3.476l2.667 1.104a4 4 0 0 0 4.656 6.14l.053 .132a3 3 0 0 1 0 2.296q -.745 1.18 -1.024 1.852q -.283 .684 -.66 2.216a3 3 0 0 1 -1.624 1.623q -1.572 .394 -2.216 .661q -.712 .295 -1.852 1.024a3 3 0 0 1 -2.296 0q -1.203 -.754 -1.852 -1.024q -.707 -.292 -2.216 -.66a3 3 0 0 1 -1.623 -1.624q -.397 -1.577 -.661 -2.216q -.298 -.718 -1.024 -1.852a3 3 0 0 1 0 -2.296q .719 -1.116 1.024 -1.852q .257 -.62 .66 -2.216a3 3 0 0 1 1.624 -1.623q 1.547 -.384 2.216 -.661q .687 -.285 1.852 -1.024a3 3 0 0 1 2.296 0\" />",
+  "paper-bag": "<path d=\"M8 3h8a2 2 0 0 1 2 2v1.82a5 5 0 0 0 .528 2.236l.944 1.888a5 5 0 0 1 .528 2.236v5.82a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-5.82a5 5 0 0 1 .528 -2.236l1.472 -2.944v-3a2 2 0 0 1 2 -2z\" /><path d=\"M14 15m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /><path d=\"M6 21a2 2 0 0 0 2 -2v-5.82a5 5 0 0 0 -.528 -2.236l-1.472 -2.944\" /><path d=\"M11 7h2\" />",
+  "pizza": "<path d=\"M12 21.5c-3.04 0 -5.952 -.714 -8.5 -1.983l8.5 -16.517l8.5 16.517a19.09 19.09 0 0 1 -8.5 1.983z\" /><path d=\"M5.38 15.866a14.94 14.94 0 0 0 6.815 1.634a14.944 14.944 0 0 0 6.502 -1.479\" /><path d=\"M13 11.01v-.01\" /><path d=\"M11 14v-.01\" />",
+  "burger": "<path d=\"M4 15h16a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4z\" /><path d=\"M12 4c3.783 0 6.953 2.133 7.786 5h-15.572c.833 -2.867 4.003 -5 7.786 -5z\" /><path d=\"M5 12h14\" />",
+  "dumpling": "<path d=\"M5.532 5.532a2.53 2.53 0 0 1 2.56 -.623a2.532 2.532 0 0 1 4.604 -.717q .146 -.24 .356 -.45a2.532 2.532 0 0 1 4.318 1.637a2.53 2.53 0 0 1 2.844 .511l.358 .358c1.384 1.385 -.7 5.713 -4.655 9.669c-3.956 3.955 -8.284 6.04 -9.669 4.655l-.358 -.358l-.114 -.122a2.53 2.53 0 0 1 -.398 -2.724a2.532 2.532 0 0 1 -1.186 -4.675a2.532 2.532 0 0 1 .718 -4.603a2.53 2.53 0 0 1 .622 -2.558\" />",
+  "carrot": "<path d=\"M3 21s9.834 -3.489 12.684 -6.34a4.487 4.487 0 0 0 0 -6.344a4.483 4.483 0 0 0 -6.342 0c-2.86 2.861 -6.347 12.689 -6.347 12.689z\" /><path d=\"M9 13l-1.5 -1.5\" /><path d=\"M16 14l-2 -2\" /><path d=\"M22 8s-1.14 -2 -3 -2c-1.406 0 -3 2 -3 2s1.14 2 3 2s3 -2 3 -2z\" /><path d=\"M16 2s-2 1.14 -2 3s2 3 2 3s2 -1.577 2 -3c0 -1.86 -2 -3 -2 -3z\" />",
+  "ice-cream": "<path d=\"M12 21.5v-4.5\" /><path d=\"M8 17h8v-10a4 4 0 1 0 -8 0v10z\" /><path d=\"M8 10.5l8 -3.5\" /><path d=\"M8 14.5l8 -3.5\" />",
+  "cake": "<path d=\"M3 20h18v-8a3 3 0 0 0 -3 -3h-12a3 3 0 0 0 -3 3v8z\" /><path d=\"M3 14.803c.312 .135 .654 .204 1 .197a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1c.35 .007 .692 -.062 1 -.197\" /><path d=\"M12 4l1.465 1.638a2 2 0 1 1 -3.015 .099l1.55 -1.737z\" />",
+  "chef-hat": "<path d=\"M12 3c1.918 0 3.52 1.35 3.91 3.151a4 4 0 0 1 2.09 7.723l0 7.126h-12v-7.126a4 4 0 1 1 2.092 -7.723a4 4 0 0 1 3.908 -3.151z\" /><path d=\"M6.161 17.009l11.839 -.009\" />",
+  "mood-smile": "<path d=\"M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /><path d=\"M9 10l.01 0\" /><path d=\"M15 10l.01 0\" /><path d=\"M9.5 15a3.5 3.5 0 0 0 5 0\" />",
+  "mood-xd": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /><path d=\"M9 14h6a3 3 0 0 1 -6 0z\" /><path d=\"M9 8l6 3\" /><path d=\"M9 11l6 -3\" />",
+  "mood-heart": "<path d=\"M21 12a9 9 0 1 0 -8.012 8.946\" /><path d=\"M9 10h.01\" /><path d=\"M15 10h.01\" /><path d=\"M9.5 15a3.59 3.59 0 0 0 2.774 .99\" /><path d=\"M18.994 21.5l2.518 -2.58a1.74 1.74 0 0 0 .004 -2.413a1.627 1.627 0 0 0 -2.346 -.005l-.168 .172l-.168 -.172a1.627 1.627 0 0 0 -2.346 -.004a1.74 1.74 0 0 0 -.004 2.412l2.51 2.59z\" />",
+  "sunglasses": "<path d=\"M8 4h-2l-3 10\" /><path d=\"M16 4h2l3 10\" /><path d=\"M10 16h4\" /><path d=\"M21 16.5a3.5 3.5 0 0 1 -7 0v-2.5h7v2.5\" /><path d=\"M10 16.5a3.5 3.5 0 0 1 -7 0v-2.5h7v2.5\" /><path d=\"M4 14l4.5 4.5\" /><path d=\"M15 14l4.5 4.5\" />",
+  "mood-spark": "<path d=\"M21 12a9 9 0 1 0 -8.994 9\" /><path d=\"M9 10h.01\" /><path d=\"M15 10h.01\" /><path d=\"M9.5 15a3.5 3.5 0 0 0 5 0\" /><path d=\"M19 22.5a4.75 4.75 0 0 1 3.5 -3.5a4.75 4.75 0 0 1 -3.5 -3.5a4.75 4.75 0 0 1 -3.5 3.5a4.75 4.75 0 0 1 3.5 3.5\" />",
+  "mood-annoyed": "<path d=\"M12 21a9 9 0 1 1 0 -18a9 9 0 0 1 0 18z\" /><path d=\"M15 14c-2 0 -3 1 -3.5 2.05\" /><path d=\"M9 10h-.01\" /><path d=\"M15 10h-.01\" />",
+  "mood-nervous": "<path d=\"M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /><path d=\"M9 10h.01\" /><path d=\"M15 10h.01\" /><path d=\"M8 16l2 -2l2 2l2 -2l2 2\" />",
+  "mood-sad": "<path d=\"M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /><path d=\"M9 10l.01 0\" /><path d=\"M15 10l.01 0\" /><path d=\"M9.5 15.25a3.5 3.5 0 0 1 5 0\" />",
+  "zzz": "<path d=\"M4 12h6l-6 8h6\" /><path d=\"M14 4h6l-6 8h6\" />",
+  "mood-sick": "<path d=\"M12 21a9 9 0 1 1 0 -18a9 9 0 0 1 0 18z\" /><path d=\"M9 10h-.01\" /><path d=\"M15 10h-.01\" /><path d=\"M8 16l1 -1l1.5 1l1.5 -1l1.5 1l1.5 -1l1 1\" />",
+  "mood-tongue-wink": "<path d=\"M12 21a9 9 0 1 1 0 -18a9 9 0 0 1 0 18z\" /><path d=\"M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /><path d=\"M9 10h.01\" /><path d=\"M10 14v2a2 2 0 0 0 4 0v-2\" /><path d=\"M15.5 14h-7\" /><path d=\"M17 10c-.5 -1 -2.5 -1 -3 0\" />",
+  "mood-surprised": "<path d=\"M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /><path d=\"M9 9l.01 0\" /><path d=\"M15 9l.01 0\" /><path d=\"M12 15m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" />",
+  "confetti": "<path d=\"M4 5h2\" /><path d=\"M5 4v2\" /><path d=\"M11.5 4l-.5 2\" /><path d=\"M18 5h2\" /><path d=\"M19 4v2\" /><path d=\"M15 9l-1 1\" /><path d=\"M18 13l2 -.5\" /><path d=\"M18 19h2\" /><path d=\"M19 18v2\" /><path d=\"M14 16.518l-6.518 -6.518l-4.39 9.58a1 1 0 0 0 1.329 1.329l9.579 -4.39z\" />",
+  "mood-angry": "<path d=\"M12 21a9 9 0 1 1 0 -18a9 9 0 0 1 0 18z\" /><path d=\"M8 9l2 1\" /><path d=\"M16 9l-2 1\" /><path d=\"M14.5 16.05a3.5 3.5 0 0 0 -5 0\" />",
+  "mood-cry": "<path d=\"M9 10l.01 0\" /><path d=\"M15 10l.01 0\" /><path d=\"M9.5 15.25a3.5 3.5 0 0 1 5 0\" /><path d=\"M17.566 17.606a2 2 0 1 0 2.897 .03l-1.463 -1.636l-1.434 1.606z\" /><path d=\"M20.865 13.517a8.937 8.937 0 0 0 .135 -1.517a9 9 0 1 0 -9 9c.69 0 1.36 -.076 2 -.222\" />",
+  "mood-puzzled": "<path d=\"M14.986 3.51a9 9 0 1 0 1.514 16.284c2.489 -1.437 4.181 -3.978 4.5 -6.794\" /><path d=\"M10 10h.01\" /><path d=\"M14 8h.01\" /><path d=\"M12 15c1 -1.333 2 -2 3 -2\" /><path d=\"M20 9v.01\" /><path d=\"M20 6a2.003 2.003 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483\" />",
+  "mood-check": "<path d=\"M20.925 13.163a8.998 8.998 0 0 0 -8.925 -10.163a9 9 0 0 0 0 18\" /><path d=\"M9 10h.01\" /><path d=\"M15 10h.01\" /><path d=\"M9.5 15c.658 .64 1.56 1 2.5 1s1.842 -.36 2.5 -1\" /><path d=\"M15 19l2 2l4 -4\" />",
+  "mood-happy": "<path d=\"M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /><path d=\"M9 9l.01 0\" /><path d=\"M15 9l.01 0\" /><path d=\"M8 13a4 4 0 1 0 8 0h-8\" />",
+  "mood-smile-dizzy": "<path d=\"M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /><path d=\"M14.5 15a3.5 3.5 0 0 1 -5 0\" /><path d=\"M8 9l2 2\" /><path d=\"M10 9l-2 2\" /><path d=\"M14 9l2 2\" /><path d=\"M16 9l-2 2\" />",
+  "mood-neutral": "<path d=\"M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /><path d=\"M9 10l.01 0\" /><path d=\"M15 10l.01 0\" />",
+  "mood-wink": "<path d=\"M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /><path d=\"M15 10h.01\" /><path d=\"M9.5 15a3.5 3.5 0 0 0 5 0\" /><path d=\"M8.5 8.5l1.5 1.5l-1.5 1.5\" />",
+  "heart": "<path d=\"M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572\" />",
+  "hearts": "<path d=\"M14.017 18l-2.017 2l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 0 1 8.153 5.784\" /><path d=\"M15.99 20l4.197 -4.223a2.81 2.81 0 0 0 0 -3.948a2.747 2.747 0 0 0 -3.91 -.007l-.28 .282l-.279 -.283a2.747 2.747 0 0 0 -3.91 -.007a2.81 2.81 0 0 0 -.007 3.948l4.182 4.238z\" />",
+  "heart-broken": "<path d=\"M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572\" /><path d=\"M12 6l-2 4l4 3l-2 4v3\" />",
+  "heart-spark": "<path d=\"M11.537 19.542l-7.037 -6.97a5 5 0 1 1 7.5 -6.566a5 5 0 0 1 8.212 5.693\" /><path d=\"M19 22.5a4.75 4.75 0 0 1 3.5 -3.5a4.75 4.75 0 0 1 -3.5 -3.5a4.75 4.75 0 0 1 -3.5 3.5a4.75 4.75 0 0 1 3.5 3.5\" />",
+  "heart-handshake": "<path d=\"M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572\" /><path d=\"M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25\" /><path d=\"M12.5 15.5l2 2\" /><path d=\"M15 13l2 2\" />",
+  "activity": "<path d=\"M3 12h4l3 8l4 -16l3 8h4\" />",
+  "brain": "<path d=\"M15.5 13a3.5 3.5 0 0 0 -3.5 3.5v1a3.5 3.5 0 0 0 7 0v-1.8\" /><path d=\"M8.5 13a3.5 3.5 0 0 1 3.5 3.5v1a3.5 3.5 0 0 1 -7 0v-1.8\" /><path d=\"M17.5 16a3.5 3.5 0 0 0 0 -7h-.5\" /><path d=\"M19 9.3v-2.8a3.5 3.5 0 0 0 -7 0\" /><path d=\"M6.5 16a3.5 3.5 0 0 1 0 -7h.5\" /><path d=\"M5 9.3v-2.8a3.5 3.5 0 0 1 7 0v10\" />",
+  "lungs": "<path d=\"M6.081 20c1.612 0 2.919 -1.335 2.919 -2.98v-9.763c0 -.694 -.552 -1.257 -1.232 -1.257c-.205 0 -.405 .052 -.584 .15l-.13 .083c-1.46 1.059 -2.432 2.647 -3.404 5.824c-.42 1.37 -.636 2.962 -.648 4.775c-.012 1.675 1.261 3.054 2.877 3.161l.203 .007z\" /><path d=\"M17.92 20c-1.613 0 -2.92 -1.335 -2.92 -2.98v-9.763c0 -.694 .552 -1.257 1.233 -1.257c.204 0 .405 .052 .584 .15l.13 .083c1.46 1.059 2.432 2.647 3.405 5.824c.42 1.37 .636 2.962 .648 4.775c.012 1.675 -1.261 3.054 -2.878 3.161l-.202 .007z\" /><path d=\"M9 12a3 3 0 0 0 3 -3a3 3 0 0 0 3 3\" /><path d=\"M12 4v5\" />",
+  "pill": "<path d=\"M4.5 12.5l8 -8a4.94 4.94 0 0 1 7 7l-8 8a4.94 4.94 0 0 1 -7 -7\" /><path d=\"M8.5 8.5l7 7\" />",
+  "stethoscope": "<path d=\"M6 4h-1a2 2 0 0 0 -2 2v3.5h0a5.5 5.5 0 0 0 11 0v-3.5a2 2 0 0 0 -2 -2h-1\" /><path d=\"M8 15a6 6 0 1 0 12 0v-3\" /><path d=\"M11 3v2\" /><path d=\"M6 3v2\" /><path d=\"M20 10m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" />",
+  "bandage": "<path d=\"M14 12l0 .01\" /><path d=\"M10 12l0 .01\" /><path d=\"M12 10l0 .01\" /><path d=\"M12 14l0 .01\" /><path d=\"M4.5 12.5l8 -8a4.94 4.94 0 0 1 7 7l-8 8a4.94 4.94 0 0 1 -7 -7\" />",
+  "dental": "<path d=\"M12 5.5c-1.074 -.586 -2.583 -1.5 -4 -1.5c-2.1 0 -4 1.247 -4 5c0 4.899 1.056 8.41 2.671 10.537c.573 .756 1.97 .521 2.567 -.236c.398 -.505 .819 -1.439 1.262 -2.801c.292 -.771 .892 -1.504 1.5 -1.5c.602 0 1.21 .737 1.5 1.5c.443 1.362 .864 2.295 1.262 2.8c.597 .759 2 .993 2.567 .237c1.615 -2.127 2.671 -5.637 2.671 -10.537c0 -3.74 -1.908 -5 -4 -5c-1.423 0 -2.92 .911 -4 1.5z\" /><path d=\"M12 5.5l3 1.5\" />",
+  "bed": "<path d=\"M7 9m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /><path d=\"M22 17v-3h-20\" /><path d=\"M2 8v9\" /><path d=\"M12 14h10v-2a3 3 0 0 0 -3 -3h-7v5z\" />",
+  "moon": "<path d=\"M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z\" />",
+  "sunrise": "<path d=\"M3 17h1m16 0h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7m-9.7 5.7a4 4 0 0 1 8 0\" /><path d=\"M3 21l18 0\" /><path d=\"M12 9v-6l3 3m-6 0l3 -3\" />",
+  "sunset": "<path d=\"M3 17h1m16 0h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7m-9.7 5.7a4 4 0 0 1 8 0\" /><path d=\"M3 21l18 0\" /><path d=\"M12 3v6l3 -3m-6 0l3 3\" />",
+  "alarm": "<path d=\"M12 13m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /><path d=\"M12 10l0 3l2 0\" /><path d=\"M7 4l-2.75 2\" /><path d=\"M17 4l2.75 2\" />",
+  "plant": "<path d=\"M7 15h10v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-4z\" /><path d=\"M12 9a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3\" /><path d=\"M12 11a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3\" /><path d=\"M12 15l0 -6\" />",
+  "flower": "<path d=\"M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /><path d=\"M12 2a3 3 0 0 1 3 3c0 .562 -.259 1.442 -.776 2.64l-.724 1.36l1.76 -1.893c.499 -.6 .922 -1 1.27 -1.205a2.968 2.968 0 0 1 4.07 1.099a3.011 3.011 0 0 1 -1.09 4.098c-.374 .217 -.99 .396 -1.846 .535l-2.664 .366l2.4 .326c1 .145 1.698 .337 2.11 .576a3.011 3.011 0 0 1 1.09 4.098a2.968 2.968 0 0 1 -4.07 1.098c-.348 -.202 -.771 -.604 -1.27 -1.205l-1.76 -1.893l.724 1.36c.516 1.199 .776 2.079 .776 2.64a3 3 0 0 1 -6 0c0 -.562 .259 -1.442 .776 -2.64l.724 -1.36l-1.76 1.893c-.499 .601 -.922 1 -1.27 1.205a2.968 2.968 0 0 1 -4.07 -1.098a3.011 3.011 0 0 1 1.09 -4.098c.374 -.218 .99 -.396 1.846 -.536l2.664 -.366l-2.4 -.325c-1 -.145 -1.698 -.337 -2.11 -.576a3.011 3.011 0 0 1 -1.09 -4.099a2.968 2.968 0 0 1 4.07 -1.099c.348 .203 .771 .604 1.27 1.205l1.76 1.894c-1 -2.292 -1.5 -3.625 -1.5 -4a3 3 0 0 1 3 -3z\" />",
+  "tree": "<path d=\"M12 13l-2 -2\" /><path d=\"M12 12l2 -2\" /><path d=\"M12 21v-13\" /><path d=\"M9.824 16a3 3 0 0 1 -2.743 -3.69a3 3 0 0 1 .304 -4.833a3 3 0 0 1 4.615 -3.707a3 3 0 0 1 4.614 3.707a3 3 0 0 1 .305 4.833a3 3 0 0 1 -2.919 3.695h-4z\" />",
+  "eye": "<path d=\"M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\" /><path d=\"M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6\" />",
+  "device-gamepad-2": "<path d=\"M12 5h3.5a5 5 0 0 1 0 10h-5.5l-4.015 4.227a2.3 2.3 0 0 1 -3.923 -2.035l1.634 -8.173a5 5 0 0 1 4.904 -4.019h3.4z\" /><path d=\"M14 15l4.07 4.284a2.3 2.3 0 0 0 3.925 -2.023l-1.6 -8.232\" /><path d=\"M8 9v2\" /><path d=\"M7 10h2\" /><path d=\"M14 10h2\" />",
+  "music": "<path d=\"M3 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" /><path d=\"M13 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" /><path d=\"M9 17v-13h10v13\" /><path d=\"M9 8h10\" />",
+  "books": "<path d=\"M5 4m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z\" /><path d=\"M9 4m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z\" /><path d=\"M5 8h4\" /><path d=\"M9 16h4\" /><path d=\"M13.803 4.56l2.184 -.53c.562 -.135 1.133 .19 1.282 .732l3.695 13.418a1.02 1.02 0 0 1 -.634 1.219l-.133 .041l-2.184 .53c-.562 .135 -1.133 -.19 -1.282 -.732l-3.695 -13.418a1.02 1.02 0 0 1 .634 -1.219l.133 -.041z\" /><path d=\"M14 9l4 -1\" /><path d=\"M16 16l3.923 -.98\" />",
+  "book": "<path d=\"M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0\" /><path d=\"M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0\" /><path d=\"M3 6l0 13\" /><path d=\"M12 6l0 13\" /><path d=\"M21 6l0 13\" />",
+  "palette": "<path d=\"M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25\" /><path d=\"M8.5 10.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /><path d=\"M12.5 7.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /><path d=\"M16.5 10.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />",
+  "movie": "<path d=\"M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z\" /><path d=\"M8 4l0 16\" /><path d=\"M16 4l0 16\" /><path d=\"M4 8l4 0\" /><path d=\"M4 16l4 0\" /><path d=\"M4 12l16 0\" /><path d=\"M16 8l4 0\" /><path d=\"M16 16l4 0\" />",
+  "microphone": "<path d=\"M9 2m0 3a3 3 0 0 1 3 -3h0a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3h0a3 3 0 0 1 -3 -3z\" /><path d=\"M5 10a7 7 0 0 0 14 0\" /><path d=\"M8 21l8 0\" /><path d=\"M12 17l0 4\" />",
+  "headphones": "<path d=\"M4 13m0 2a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2z\" /><path d=\"M15 13m0 2a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2z\" /><path d=\"M4 15v-3a8 8 0 0 1 16 0v3\" />",
+  "device-mobile": "<path d=\"M6 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-14z\" /><path d=\"M11 4h2\" /><path d=\"M12 17v.01\" />",
+  "device-laptop": "<path d=\"M3 19l18 0\" /><path d=\"M5 6m0 1a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1z\" />",
+  "device-desktop": "<path d=\"M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-10z\" /><path d=\"M7 20h10\" /><path d=\"M9 16v4\" /><path d=\"M15 16v4\" />",
+  "device-watch": "<path d=\"M6 9a3 3 0 0 1 3 -3h6a3 3 0 0 1 3 3v6a3 3 0 0 1 -3 3h-6a3 3 0 0 1 -3 -3v-6z\" /><path d=\"M9 18v3h6v-3\" /><path d=\"M9 6v-3h6v3\" />",
+  "camera": "<path d=\"M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2\" /><path d=\"M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />",
+  "tool": "<path d=\"M7 10h3v-3l-3.5 -3.5a6 6 0 0 1 8 8l6 6a2 2 0 0 1 -3 3l-6 -6a6 6 0 0 1 -8 -8l3.5 3.5\" />",
+  "tools": "<path d=\"M3 21h4l13 -13a1.5 1.5 0 0 0 -4 -4l-13 13v4\" /><path d=\"M14.5 5.5l4 4\" /><path d=\"M12 8l-5 -5l-4 4l5 5\" /><path d=\"M7 8l-1.5 1.5\" /><path d=\"M16 12l5 5l-4 4l-5 -5\" /><path d=\"M16 17l-1.5 1.5\" />",
+  "gift": "<path d=\"M3 8m0 1a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1z\" /><path d=\"M12 8l0 13\" /><path d=\"M19 12v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-7\" /><path d=\"M7.5 8a2.5 2.5 0 0 1 0 -5a4.8 8 0 0 1 4.5 5a4.8 8 0 0 1 4.5 -5a2.5 2.5 0 0 1 0 5\" />",
+  "guitar-pick": "<path d=\"M16 18.5c2 -2.5 4 -6.5 4 -10.5c0 -2.946 -2.084 -4.157 -4.204 -4.654c-.864 -.23 -2.13 -.346 -3.796 -.346c-1.667 0 -2.932 .115 -3.796 .346c-2.12 .497 -4.204 1.708 -4.204 4.654c0 3.312 2 8 4 10.5c.297 .37 .618 .731 .963 1.081l.354 .347a3.9 3.9 0 0 0 5.364 0a14.05 14.05 0 0 0 1.319 -1.428z\" />",
+  "chess": "<path d=\"M12 3a3 3 0 0 1 3 3c0 1.113 -.6 2.482 -1.5 3l1.5 7h-6l1.5 -7c-.9 -.518 -1.5 -1.887 -1.5 -3a3 3 0 0 1 3 -3z\" /><path d=\"M8 9h8\" /><path d=\"M6.684 16.772a1 1 0 0 0 -.684 .949v1.279a1 1 0 0 0 1 1h10a1 1 0 0 0 1 -1v-1.28a1 1 0 0 0 -.684 -.948l-2.316 -.772h-6l-2.316 .772z\" />",
+  "puzzle": "<path d=\"M4 7h3a1 1 0 0 0 1 -1v-1a2 2 0 0 1 4 0v1a1 1 0 0 0 1 1h3a1 1 0 0 1 1 1v3a1 1 0 0 0 1 1h1a2 2 0 0 1 0 4h-1a1 1 0 0 0 -1 1v3a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-1a2 2 0 0 0 -4 0v1a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1h1a2 2 0 0 0 0 -4h-1a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1\" />",
+  "dice": "<path d=\"M3 3m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z\" /><circle cx=\"8.5\" cy=\"8.5\" r=\".5\" fill=\"currentColor\" /><circle cx=\"15.5\" cy=\"8.5\" r=\".5\" fill=\"currentColor\" /><circle cx=\"15.5\" cy=\"15.5\" r=\".5\" fill=\"currentColor\" /><circle cx=\"8.5\" cy=\"15.5\" r=\".5\" fill=\"currentColor\" />",
+  "pencil": "<path d=\"M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4\" /><path d=\"M13.5 6.5l4 4\" />",
+  "home": "<path d=\"M5 12l-2 0l9 -9l9 9l-2 0\" /><path d=\"M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7\" /><path d=\"M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6\" />",
+  "car": "<path d=\"M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /><path d=\"M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /><path d=\"M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5\" />",
+  "plane": "<path d=\"M16 10h4a2 2 0 0 1 0 4h-4l-4 7h-3l2 -7h-4l-2 2h-3l2 -4l-2 -4h3l2 2h4l-2 -7h3z\" />",
+  "world": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /><path d=\"M3.6 9h16.8\" /><path d=\"M3.6 15h16.8\" /><path d=\"M11.5 3a17 17 0 0 0 0 18\" /><path d=\"M12.5 3a17 17 0 0 1 0 18\" />",
+  "sun": "<path d=\"M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\" /><path d=\"M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7\" />",
+  "calendar-event": "<path d=\"M4 5m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z\" /><path d=\"M16 3l0 4\" /><path d=\"M8 3l0 4\" /><path d=\"M4 11l16 0\" /><path d=\"M8 15h2v2h-2z\" />",
+  "clipboard-list": "<path d=\"M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2\" /><path d=\"M9 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z\" /><path d=\"M9 12l.01 0\" /><path d=\"M13 12l2 0\" /><path d=\"M9 16l.01 0\" /><path d=\"M13 16l2 0\" />",
+  "folders": "<path d=\"M9 3h3l2 2h5a2 2 0 0 1 2 2v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2\" /><path d=\"M17 16v2a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2h2\" />",
+  "briefcase": "<path d=\"M3 7m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z\" /><path d=\"M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2\" /><path d=\"M12 12l0 .01\" /><path d=\"M3 13a20 20 0 0 0 18 0\" />",
+  "school": "<path d=\"M22 9l-10 -4l-10 4l10 4l10 -4v6\" /><path d=\"M6 10.6v5.4a6 3 0 0 0 12 0v-5.4\" />",
+  "baby-carriage": "<path d=\"M8 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /><path d=\"M18 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /><path d=\"M2 5h2.5l1.632 4.897a6 6 0 0 0 5.693 4.103h2.675a5.5 5.5 0 0 0 0 -11h-.5v6\" /><path d=\"M6 9h14\" /><path d=\"M9 17l1 -3\" /><path d=\"M16 14l1 3\" />",
+  "users-group": "<path d=\"M10 13a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\" /><path d=\"M8 21v-1a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v1\" /><path d=\"M15 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\" /><path d=\"M17 10h2a2 2 0 0 1 2 2v1\" /><path d=\"M5 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\" /><path d=\"M3 13v-1a2 2 0 0 1 2 -2h2\" />",
+  "paw": "<path d=\"M14.7 13.5c-1.1 -2 -1.441 -2.5 -2.7 -2.5c-1.259 0 -1.736 .755 -2.836 2.747c-.942 1.703 -2.846 1.845 -3.321 3.291c-.097 .265 -.145 .677 -.143 .962c0 1.176 .787 2 1.8 2c1.259 0 3 -1 4.5 -1s3.241 1 4.5 1c1.013 0 1.8 -.823 1.8 -2c0 -.285 -.049 -.697 -.146 -.962c-.475 -1.451 -2.512 -1.835 -3.454 -3.538z\" /><path d=\"M20.188 8.082a1.039 1.039 0 0 0 -.406 -.082h-.015c-.735 .012 -1.56 .75 -1.993 1.866c-.519 1.335 -.28 2.7 .538 3.052c.129 .055 .267 .082 .406 .082c.739 0 1.575 -.742 2.011 -1.866c.516 -1.335 .273 -2.7 -.54 -3.052z\" /><path d=\"M9.474 9c.055 0 .109 0 .163 -.011c.944 -.128 1.533 -1.346 1.32 -2.722c-.203 -1.297 -1.047 -2.267 -1.932 -2.267c-.055 0 -.109 0 -.163 .011c-.944 .128 -1.533 1.346 -1.32 2.722c.204 1.293 1.048 2.267 1.933 2.267z\" /><path d=\"M16.456 6.733c.214 -1.376 -.375 -2.594 -1.32 -2.722a1.164 1.164 0 0 0 -.162 -.011c-.885 0 -1.728 .97 -1.93 2.267c-.214 1.376 .375 2.594 1.32 2.722c.054 .007 .108 .011 .162 .011c.885 0 1.73 -.974 1.93 -2.267z\" /><path d=\"M5.69 12.918c.816 -.352 1.054 -1.719 .536 -3.052c-.436 -1.124 -1.271 -1.866 -2.009 -1.866c-.14 0 -.277 .027 -.407 .082c-.816 .352 -1.054 1.719 -.536 3.052c.436 1.124 1.271 1.866 2.009 1.866c.14 0 .277 -.027 .407 -.082z\" />",
+  "wallet": "<path d=\"M17 8v-3a1 1 0 0 0 -1 -1h-10a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1 -1 1h-12a2 2 0 0 1 -2 -2v-12\" /><path d=\"M20 12v4h-4a2 2 0 0 1 0 -4h4\" />",
+  "messages": "<path d=\"M21 14l-3 -3h-7a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1h9a1 1 0 0 1 1 1v10\" /><path d=\"M14 15v2a1 1 0 0 1 -1 1h-7l-3 3v-10a1 1 0 0 1 1 -1h2\" />",
+  "phone": "<path d=\"M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2\" />",
+  "calendar-heart": "<path d=\"M11.5 21h-5.5a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4\" /><path d=\"M16 3v4\" /><path d=\"M8 3v4\" /><path d=\"M4 11h16\" /><path d=\"M18 22l3.35 -3.284a2.143 2.143 0 0 0 .005 -3.071a2.242 2.242 0 0 0 -3.129 -.006l-.224 .22l-.223 -.22a2.242 2.242 0 0 0 -3.128 -.006a2.143 2.143 0 0 0 -.006 3.071l3.355 3.296z\" />",
+  "shopping-cart": "<path d=\"M6 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /><path d=\"M17 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /><path d=\"M17 17h-11v-14h-2\" /><path d=\"M6 5l14 1l-1 7h-13\" />",
+  "bucket-droplet": "<path d=\"M5 16l1.465 1.638a2 2 0 1 1 -3.015 .099l1.55 -1.737z\" /><path d=\"M13.737 9.737c2.299 -2.3 3.23 -5.095 2.081 -6.245c-1.15 -1.15 -3.945 -.217 -6.244 2.082c-2.3 2.299 -3.231 5.095 -2.082 6.244c1.15 1.15 3.946 .218 6.245 -2.081z\" /><path d=\"M7.492 11.818c.362 .362 .768 .676 1.208 .934l6.895 4.047c1.078 .557 2.255 -.075 3.692 -1.512c1.437 -1.437 2.07 -2.614 1.512 -3.692c-.372 -.718 -1.72 -3.017 -4.047 -6.895a6.015 6.015 0 0 0 -.934 -1.208\" />",
+  "bath": "<path d=\"M4 12h16a1 1 0 0 1 1 1v3a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4v-3a1 1 0 0 1 1 -1z\" /><path d=\"M6 12v-7a2 2 0 0 1 2 -2h3v2.25\" /><path d=\"M4 21l1 -1.5\" /><path d=\"M20 21l-1 -1.5\" />",
+  "wash": "<path d=\"M3.486 8.965c.168 .02 .34 .033 .514 .035c.79 .009 1.539 -.178 2 -.5c.461 -.32 1.21 -.507 2 -.5c.79 -.007 1.539 .18 2 .5c.461 .322 1.21 .509 2 .5c.79 .009 1.539 -.178 2 -.5c.461 -.32 1.21 -.507 2 -.5c.79 -.007 1.539 .18 2 .5c.461 .322 1.21 .509 2 .5c.17 0 .339 -.014 .503 -.034\" /><path d=\"M3 6l1.721 10.329a2 2 0 0 0 1.973 1.671h10.612a2 2 0 0 0 1.973 -1.671l1.721 -10.329\" />",
+  "star": "<path d=\"M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z\" />",
+  "flame": "<path d=\"M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.621 -2.333 5.588c0 3.704 3.134 6.706 7 6.706s7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235\" />",
+  "bolt": "<path d=\"M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11\" />",
+  "target": "<path d=\"M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /><path d=\"M12 12m-5 0a5 5 0 1 0 10 0a5 5 0 1 0 -10 0\" /><path d=\"M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" />",
+  "circle-check": "<path d=\"M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /><path d=\"M9 12l2 2l4 -4\" />",
+  "circle-x": "<path d=\"M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /><path d=\"M10 10l4 4m0 -4l-4 4\" />",
+  "rainbow": "<path d=\"M22 17c0 -5.523 -4.477 -10 -10 -10s-10 4.477 -10 10\" /><path d=\"M18 17a6 6 0 1 0 -12 0\" /><path d=\"M14 17a2 2 0 1 0 -4 0\" />",
+  "percentage": "<path d=\"M17 17m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /><path d=\"M7 7m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /><path d=\"M6 18l12 -12\" />",
+  "boom": "<path d=\"M3 9.662c2 2.338 2 4.338 0 6.338c3 .5 4.5 1 5 4c2 -3 6 -4 9 0c0 -3 1 -4 4 -4.004q -3 -2.995 0 -5.996c-3 0 -5 -2 -5 -5c-2 4 -5 3 -7.5 -1c-.5 3 -2.5 5 -5.5 5.662\" />",
+  "sparkles": "<path d=\"M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6z\" />",
+  "sun-high": "<path d=\"M14.828 14.828a4 4 0 1 0 -5.656 -5.656a4 4 0 0 0 5.656 5.656z\" /><path d=\"M6.343 17.657l-1.414 1.414\" /><path d=\"M6.343 6.343l-1.414 -1.414\" /><path d=\"M17.657 6.343l1.414 -1.414\" /><path d=\"M17.657 17.657l1.414 1.414\" /><path d=\"M4 12h-2\" /><path d=\"M12 4v-2\" /><path d=\"M20 12h2\" /><path d=\"M12 20v2\" />",
+  "balloon": "<path d=\"M14 8a2 2 0 0 0 -2 -2\" /><path d=\"M6 8a6 6 0 1 1 12 0c0 4.97 -2.686 9 -6 9s-6 -4.03 -6 -9\" /><path d=\"M12 17v1a2 2 0 0 1 -2 2h-3a2 2 0 0 0 -2 2\" />",
+  "circle": "<path d=\"M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" />",
+  "diamond": "<path d=\"M6 5h12l3 5l-8.5 9.5a.7 .7 0 0 1 -1 0l-8.5 -9.5l3 -5\" /><path d=\"M10 12l-2 -2.2l.6 -1\" />",
+  "chart-bar": "<path d=\"M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z\" /><path d=\"M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z\" /><path d=\"M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z\" /><path d=\"M4 20h14\" />",
+  "trending-up": "<path d=\"M3 17l6 -6l4 4l8 -8\" /><path d=\"M14 7l7 0l0 7\" />",
+  "trending-down": "<path d=\"M3 7l6 6l4 -4l8 8\" /><path d=\"M21 10l0 7l-7 0\" />",
+  "calendar-week": "<path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z\" /><path d=\"M16 3v4\" /><path d=\"M8 3v4\" /><path d=\"M4 11h16\" /><path d=\"M7 14h.013\" /><path d=\"M10.01 14h.005\" /><path d=\"M13.01 14h.005\" /><path d=\"M16.015 14h.005\" /><path d=\"M13.015 17h.005\" /><path d=\"M7.01 17h.005\" /><path d=\"M10.01 17h.005\" />",
+  "stopwatch": "<path d=\"M5 13a7 7 0 1 0 14 0a7 7 0 0 0 -14 0z\" /><path d=\"M14.5 10.5l-2.5 2.5\" /><path d=\"M17 8l1 -1\" /><path d=\"M14 3h-4\" />",
+  "refresh": "<path d=\"M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4\" /><path d=\"M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4\" />",
+  "notes": "<path d=\"M5 3m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z\" /><path d=\"M9 7l6 0\" /><path d=\"M9 11l6 0\" /><path d=\"M9 15l4 0\" />",
+  "search": "<path d=\"M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" /><path d=\"M21 21l-6 -6\" />",
+  "tag": "<path d=\"M7.5 7.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /><path d=\"M3 6v5.172a2 2 0 0 0 .586 1.414l7.71 7.71a2.41 2.41 0 0 0 3.408 0l5.592 -5.592a2.41 2.41 0 0 0 0 -3.408l-7.71 -7.71a2 2 0 0 0 -1.414 -.586h-5.172a3 3 0 0 0 -3 3z\" />",
+  "message-circle": "<path d=\"M3 20l1.3 -3.9c-2.324 -3.437 -1.426 -7.872 2.1 -10.374c3.526 -2.501 8.59 -2.296 11.845 .48c3.255 2.777 3.695 7.266 1.029 10.501c-2.666 3.235 -7.615 4.215 -11.574 2.293l-4.7 1\" />",
+  "calculator": "<path d=\"M4 3m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z\" /><path d=\"M8 7m0 1a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v1a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1z\" /><path d=\"M8 14l0 .01\" /><path d=\"M12 14l0 .01\" /><path d=\"M16 14l0 .01\" /><path d=\"M8 17l0 .01\" /><path d=\"M12 17l0 .01\" /><path d=\"M16 17l0 .01\" />",
+  "pin": "<path d=\"M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4\" /><path d=\"M9 15l-4.5 4.5\" /><path d=\"M14.5 4l5.5 5.5\" />",
+  "bell": "<path d=\"M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6\" /><path d=\"M9 17v1a3 3 0 0 0 6 0v-1\" />",
+  "bulb": "<path d=\"M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7\" /><path d=\"M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3\" /><path d=\"M9.7 17l4.6 0\" />",
+  "rocket": "<path d=\"M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3 -5a9 9 0 0 0 6 -8a3 3 0 0 0 -3 -3a9 9 0 0 0 -8 6a6 6 0 0 0 -5 3\" /><path d=\"M7 14a6 6 0 0 0 -3 6a6 6 0 0 0 6 -3\" /><path d=\"M15 9m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />",
+  "hourglass": "<path d=\"M6.5 7h11\" /><path d=\"M6.5 17h11\" /><path d=\"M6 20v-2a6 6 0 1 1 12 0v2a1 1 0 0 1 -1 1h-10a1 1 0 0 1 -1 -1z\" /><path d=\"M6 4v2a6 6 0 1 0 12 0v-2a1 1 0 0 0 -1 -1h-10a1 1 0 0 0 -1 1z\" />",
+  "flag-check": "<path d=\"M13.767 15.12a4.983 4.983 0 0 1 -1.767 -1.12a5 5 0 0 0 -7 0v-9a5 5 0 0 1 7 0a5 5 0 0 0 7 0v8.5\" /><path d=\"M5 21v-7\" /><path d=\"M15 19l2 2l4 -4\" />",
+  "map-pin": "<path d=\"M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" /><path d=\"M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z\" />",
+  "mail": "<path d=\"M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z\" /><path d=\"M3 7l9 6l9 -6\" />",
+  "key": "<path d=\"M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0z\" /><path d=\"M15 9h.01\" />",
+  "lock": "<path d=\"M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z\" /><path d=\"M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0\" /><path d=\"M8 11v-4a4 4 0 1 1 8 0v4\" />"
 };
-function symbol(raw) {
-  const key = glyphs[String(raw).replaceAll('\uFE0F','')];
-  return key && paths[key] ? icon(key) : escHtml(raw);
+const dotColours = {'🔴':'#ff626f','🟡':'#ffcc4b','🟢':'#48dd9a','🔵':'#60a5ff','⚪':'#ecf2ff','🟠':'#ff9b55','🟣':'#b890ff','⚫':'#07080c'};
+const cleanKey = key => String(key || '').replaceAll('\uFE0F','').replace(/[🏻-🏿]/gu,'').replace(/‍[♀♂]$/u,'');
+const bySymbol = new Map(catalogue.flatMap(group => group.items.map(([key,shape,label]) =>
+  [cleanKey(key),{key,shape,label,group}])));
+bySymbol.set('💤',bySymbol.get('😴'));
+for (const [alias,key] of Object.entries({'💚':'❤️','💙':'❤️','💜':'❤️','💛':'❤️','🩷':'❤️','💗':'💕','💞':'💕','🧡':'❤️','🩵':'❤️','🖤':'❤️','💘':'💕','🩶':'🤍','🟩':'🟢','🟥':'🔴','🟨':'🟡','⬜':'⚪'})) {
+  bySymbol.set(cleanKey(alias),bySymbol.get(cleanKey(key)));
 }
+function symbol(raw) {
+  const match=bySymbol.get(cleanKey(raw));
+  if (!match) return escHtml(raw);
+  if (dotColours[match.key]) return `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="${dotColours[match.key]}" stroke="#ffffff55"/></svg>`;
+  return `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">${shapes[match.shape]}</svg>`;
+}
+function tabTint(tab) {
+  const key=cleanKey(tab.emoji);
+  if (tab.color && !['#818cf8','#fb7185'].includes(tab.color.toLowerCase())) return tone(tab.color);
+  if (['💪','🏋','🏃'].includes(key)) return '#58e5b3';
+  if (['💕','❤️','❤','💖','💞','💗'].includes(key)) return '#ff82ae';
+  if (key==='🧠') return '#b39bff';
+  return tone(tab.color);
+}
+
+
 function tone(raw) {
   const hex = /^#[0-9a-f]{6}$/i.test(raw) ? raw : '#8794a9';
   // Lift dark custom colours on graphite without changing the saved palette.
@@ -577,8 +890,8 @@ function renderTabs() {
   const el = document.getElementById('tabs-bar');
   el.innerHTML = DATA.tabs.map(t => {
     const active = t.id === DATA.activeTab;
-    return `<button class="tab-pill${active ? ' active' : ''}" aria-pressed="${active}" onclick="switchTab('${t.id}')">
-      ${t.id==='health' && t.emoji==='❤️' ? icon('health') : symbol(t.emoji)} ${escHtml(t.name)}
+    return `<button style="--tint:${tabTint(t)}" class="tab-pill${active ? ' active' : ''}" aria-pressed="${active}" onclick="switchTab('${t.id}')">
+      <span class="tab-symbol">${symbol(t.emoji)}</span> ${escHtml(t.name)}
     </button>`;
   }).join('');
   const current = el.querySelector('.active');
@@ -647,7 +960,7 @@ function renderCalendar(y,m) {
     const labels = entries.slice(0,3).map(e => {
       const item = itemById(DATA.activeTab,e.itemId);
       return `<span class="dc-entry" style="--tone:${tone(item?.color)}">
-        ${item ? symbol(item.emoji) : icon('target')}<span>${escHtml(item?.name || 'Bez kategorijas')}</span>
+        ${item ? symbol(item.emoji) : symbol('🏷️')}<span>${escHtml(item?.name || 'Bez kategorijas')}</span>
       </span>`;
     }).join('');
     const extras = [...new Set(entries.slice(3).map(e=>e.itemId))].map(id=>itemById(DATA.activeTab,id))
@@ -720,7 +1033,7 @@ function openDay(y, m, d) {
     entriesHtml = entries.map(e => {
       const item = itemById(DATA.activeTab, e.itemId);
       const color = item ? item.color : '#666';
-      const emoji = item ? item.emoji : '📌';
+      const emoji = item ? item.emoji : '🏷️';
       const itemName = item ? item.name : 'Bez kategorijas';
       const notesHtml = e.notes ? `<div class="me-notes">${escHtml(e.notes)}</div>` : '';
       return `<div class="modal-entry" style="--tone:${tone(color)}">
@@ -735,10 +1048,6 @@ function openDay(y, m, d) {
   }
 
   const items = getActiveItems();
-  const itemOptions = items.map(i =>
-    `<option value="${i.id}">${escHtml(i.emoji)} ${escHtml(i.name)}</option>`
-  ).join('');
-
   const dayStatus = getDayStatus(y, m, d);
   const presets = getStatusPresets();
   const presetBtns = presets.map(p => {
@@ -750,7 +1059,7 @@ function openDay(y, m, d) {
 
   document.getElementById('modal').innerHTML = `
     <div class="modal-header">
-      <h2><span class="badge" style="--tone:${tone(tab?.color)}">${symbol(tab?.emoji)}</span>
+      <h2><span class="badge" style="--tone:${tab ? tabTint(tab) : tone()}">${symbol(tab?.emoji)}</span>
         <span>${dateStr}<small>${dowName} · ${escHtml(tab?.name)}</small></span>
       </h2>
       <div class="modal-actions">
@@ -770,7 +1079,7 @@ function openDay(y, m, d) {
       <h3>Pievienot ierakstu</h3>
       <form onsubmit="handleAddEntry(event,${y},${m},${d})">
         <div class="form-row">
-          <select id="add-item">${itemOptions}</select>
+          ${activityField(items)}
           <input type="text" id="add-title" placeholder="Apraksts">
         </div>
         <div class="form-row">
@@ -780,10 +1089,12 @@ function openDay(y, m, d) {
       </form>
     </div>
   `;
+  bindActivityOptions();
   document.getElementById('modal-overlay').classList.remove('hidden');
 }
 
 function closeModal() {
+  document.querySelector('#activity-options:popover-open')?.hidePopover();
   document.getElementById('modal-overlay').classList.add('hidden');
   renderCalendar(currentYear, currentMonth);
 }
@@ -825,7 +1136,7 @@ function deleteEntryAndRefresh(y, m, d, entryId) {
 function openTabManager() {
   const itemsHtml = DATA.tabs.map(t => `
     <div class="mgr-item" id="tab-row-${t.id}">
-      <span class="mgr-emoji" style="--tone:${tone(t.color)}" id="tab-emoji-${t.id}">${symbol(t.emoji)}</span>
+      <span class="mgr-emoji" style="--tone:${tabTint(t)}" id="tab-emoji-${t.id}">${symbol(t.emoji)}</span>
       <span class="mgr-color" id="tab-color-${t.id}" style="background:${t.color}"></span>
       <span class="mgr-name" id="tab-name-${t.id}">${escHtml(t.name)}</span>
       <button onclick="startEditTab('${t.id}')" title="Rediģēt" >${icon('edit')}</button>
@@ -843,7 +1154,7 @@ function openTabManager() {
       <h3>Jauns kalendārs</h3>
       <form onsubmit="handleAddTab(event)">
         <div class="mgr-add-row" style="margin-bottom:8px;">
-          <input type="text" id="new-tab-emoji" placeholder="😎" aria-label="Simbols" maxlength="3" required onclick="renderEmojiPicker('new-tab-emoji','tab')">
+          ${iconButton("new-tab-emoji","📅","#818cf8")}
           <input type="text" id="new-tab-name" placeholder="Nosaukums" required>
           <input type="color" id="new-tab-color" value="#818cf8">
         </div>
@@ -890,7 +1201,7 @@ function deleteTab(tabId) {
 function editor(kind, data) {
   const name = {tab:'Tab',item:'Item',preset:'Preset'}[kind];
   return `
-    <input type="text" id="edit-${kind}-emoji" value="${escHtml(data.emoji)}" maxlength="3" aria-label="Simbols" onclick="renderEmojiPicker('edit-${kind}-emoji','edit-${kind}')">
+    ${iconButton("edit-"+kind+"-emoji",data.emoji,data.color)}
     <input type="text" id="edit-${kind}-name" value="${escHtml(data.name)}" aria-label="Nosaukums">
     <input type="color" id="edit-${kind}-color" value="${data.color}" aria-label="Krāsa">
     <button class="save" onclick="saveEdit${name}('${data.id}')" title="Saglabāt">${icon('check')}</button>
@@ -943,7 +1254,7 @@ function openItemManager() {
       <h3>Jauna aktivitāte</h3>
       <form onsubmit="handleAddItem(event)">
         <div class="mgr-add-row" style="margin-bottom:8px;">
-          <input type="text" id="new-item-emoji" placeholder="🏷️" aria-label="Simbols" maxlength="3" required onclick="renderEmojiPicker('new-item-emoji','item')">
+          ${iconButton("new-item-emoji","🏋️","#818cf8")}
           <input type="text" id="new-item-name" placeholder="Nosaukums" required>
           <input type="color" id="new-item-color" value="#818cf8">
         </div>
@@ -957,7 +1268,7 @@ function openItemManager() {
 
 function closeItemManager() {
   document.getElementById('item-mgr-overlay').classList.add('hidden');
-  renderItemsBar();
+  renderCalendar(currentYear,currentMonth);
 }
 
 function handleAddItem(e) {
@@ -1011,52 +1322,123 @@ function saveEditItem(itemId) {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-// EMOJI PICKER DATA
-// ═══════════════════════════════════════════════════════════════════════════
-const EMOJI_CATS = {
-  '🏃 Aktivitātes': '🏃🏋️🤸⛹️🚴🏊🧗🏌️🤾🏄🚣🏇🤺⛷️🛹🏂🎿🛼',
-  '🍎 Ēdiens': '🍎🍊🍇🥩🍗🥚🧀🥗🍲🍝🍿🥐🍩☕🧃💊💧🥛🍺',
-  '😊 Sejas': '😊😂🥰😎🤩😤😰🥺😴🤒😈🤯🥳😡😭🤔🫡😇🫠',
-  '❤️ Simboli': '❤️💔🔥⭐💯✅❌⚡🌈🎯💪🧠👀🗣️💤💥✨🌟',
-  '🎮 Hobiji': '🎮🎵📚🎨🎬🎤🎧📱💻🖥️⌚📷🔧🛠️💰🎁🏆',
-  '🏠 Dzīve': '🏠🚗✈️🌍🌙☀️⏰📅📋🗂️💼🎓👶👨‍👩‍👧‍👦🐶💰',
-  '📊 Dati': '📊📈📉🗓️✅⏱️🔄📝🔍🎯🏷️💬🧮📌🔔',
-};
-
-let currentEmojiCat = '🏃 Aktivitātes';
-let activeEmojiTarget = null;
-
-function renderEmojiPicker(targetId, containerId) {
-  activeEmojiTarget = targetId;
-  const picker = document.getElementById('emoji-picker-popup');
-  if (!picker) return;
-
-  // Anchor the picker to the current field.
-  const input = document.getElementById(targetId);
-  const emojis = EMOJI_CATS[currentEmojiCat] || '';
-  const categories = Object.keys(EMOJI_CATS).map(cat => `
-    <button class="emoji-cat-tab${cat===currentEmojiCat?' active':''}" title="${cat}" onclick="event.stopPropagation();currentEmojiCat='${cat}';renderEmojiPicker('${targetId}','${containerId}')">${symbol(cat.split(' ')[0])}</button>`);
-  const symbols = typeof Intl.Segmenter === 'function'
-    ? Array.from(new Intl.Segmenter('lv',{granularity:'grapheme'}).segment(emojis),s=>s.segment)
-    : Array.from(emojis).filter(c=>c!=='\uFE0F');
-  picker.innerHTML = `<div class="emoji-cat-tabs">${categories.join('')}</div>
-    <div class="emoji-picker">${symbols.map(e=>`<button title="${e}" onclick="event.stopPropagation();pickEmoji('${targetId}','${e}')">${symbol(e)}</button>`).join('')}</div>`;
-  picker.style.display = 'block';
-  const rect = input.getBoundingClientRect();
-  const top = rect.bottom + 5;
-  picker.style.left = Math.max(10, Math.min(rect.left,innerWidth-picker.offsetWidth-10)) + 'px';
-  picker.style.top = Math.max(10, top+picker.offsetHeight < innerHeight-10 ? top : rect.top-picker.offsetHeight-5) + 'px';
-
+// Icon buttons keep the existing value until the user picks a replacement.
+const picker = document.getElementById('emoji-picker-popup');
+const queryField = document.getElementById('icon-search');
+const categoryList = picker.querySelector('.emoji-cat-tabs');
+const choiceList = picker.querySelector('.emoji-picker');
+let iconTarget, activeGroup;
+function iconButton(id, value, color) {
+  return `<button type="button" class="icon-field" id="${id}" title="Izvēlēties ikonu"
+    aria-haspopup="dialog" style="--tone:${tone(color)}" value="${escHtml(value)}"
+    onclick="openIcons(this)">${symbol(value)}</button>`;
 }
-
-function pickEmoji(targetId, emoji) {
-  const input = document.getElementById(targetId);
-  if (input) input.value = emoji;
-  document.getElementById('emoji-picker-popup').style.display = 'none';
-  activeEmojiTarget = null;
+function openIcons(button) {
+  iconTarget = button;
+  activeGroup = bySymbol.get(cleanKey(button.value))?.group || catalogue[0];
+  queryField.value = '';
+  renderIconChoices();
+  picker.showModal();
+  picker.querySelector('.modal-close').focus({preventScroll:true});
+  picker.scrollTop=0;
 }
+const normalizeSearch = s => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
+function renderIconChoices() {
+  const query = normalizeSearch(queryField.value.trim());
+  categoryList.innerHTML = catalogue.map((group,i)=>`
+    <button type="button" class="emoji-cat-tab" data-group="${i}" style="--tint:${group.tint}"
+      aria-pressed="${!query && activeGroup===group}">${symbol(group.items[0][0])}${group.title}</button>`).join('');
+  const groups = query ? catalogue : [activeGroup];
+  const cells = groups.flatMap(group=>group.items.filter(([key,shape,label]) =>
+    normalizeSearch([label,shape,group.title,key,shape==='barbell'?'gym fitness':''].join(' ')).includes(query)
+  ).map(([key,shape,label])=>`<button type="button" value="${key}" title="${label}" aria-label="${label}"
+    aria-pressed="${cleanKey(iconTarget.value)===cleanKey(key)}" style="--tint:${group.tint}">${symbol(key)}</button>`));
+  picker.querySelector('.icon-count').textContent = cells.length;
+  picker.querySelector('.icon-group').textContent = query ? 'Meklēšanas rezultāti' : activeGroup.title;
+  choiceList.innerHTML = cells.join('') || '<span class="no-entries">Nekas nav atrasts</span>';
+  choiceList.scrollTop=0;
+}
+categoryList.addEventListener('click',e=>{
+  const button=e.target.closest('button');
+  if (!button) return;
+  activeGroup=catalogue[Number(button.dataset.group)];
+  queryField.value='';
+  renderIconChoices();
+  categoryList.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+});
+choiceList.addEventListener('click',e=>{
+  const button=e.target.closest('button');
+  if (!button) return;
+  iconTarget.value = button.value;
+  iconTarget.innerHTML = symbol(button.value);
+  picker.close();
+});
+picker.addEventListener('click',e=>{
+  if (e.target===picker) picker.close();
+});
+queryField.addEventListener('input',renderIconChoices);
+document.addEventListener('input',e=>{
+  if (e.target.type!=='color') return;
+  const field = document.getElementById(e.target.id.replace(/-color$/,'-emoji'));
+  if (field) field.style.setProperty('--tone',tone(e.target.value));
+});
 
-// ═══════════════════════════════════════════════════════════════════════════
+// A native popover lets SVG options float outside a scrolling day dialog.
+function activityField(items) {
+  if (!items.length) return '<button type="button" id="add-item" value="" disabled>Nav aktivitāšu</button>';
+  const content=i=>`<span class="activity-symbol" style="--tone:${tone(i.color)}">${symbol(i.emoji)}</span><span class="activity-name">${escHtml(i.name)}</span>`;
+  return `<button type="button" id="add-item" value="${escHtml(items[0].id)}" popovertarget="activity-options" aria-haspopup="listbox" aria-label="Aktivitāte">
+    <span class="selection">${content(items[0])}</span>${icon('right')}</button>
+    <div popover="auto" id="activity-options" role="listbox" aria-label="Aktivitātes">
+      ${items.map((i,n)=>`<button type="button" value="${escHtml(i.id)}" role="option" aria-selected="${n===0}">
+        <span class="selection">${content(i)}</span>${icon('check')}</button>`).join('')}
+    </div>`;
+}
+function positionOptions() {
+  const menu=document.getElementById('activity-options');
+  if (!menu?.matches(':popover-open')) return;
+  const r=document.getElementById('add-item').getBoundingClientRect();
+  const below=innerHeight-r.bottom-14;
+  const above=r.top-14;
+  const up=below<Math.min(260,menu.scrollHeight+2) && above>below;
+  menu.style.width=Math.min(innerWidth-20,Math.max(240,r.width))+'px';
+  menu.style.left=Math.max(10,Math.min(r.left,innerWidth-menu.offsetWidth-10))+'px';
+  menu.style.maxHeight=Math.min(300,up?above:below)+'px';
+  menu.style.top=(up ? r.top-menu.offsetHeight-5 : r.bottom+5)+'px';
+}
+function bindActivityOptions() {
+  const menu=document.getElementById('activity-options');
+  if (!menu) return;
+  const field=document.getElementById('add-item');
+  menu.addEventListener('toggle',()=>{
+    if (!menu.matches(':popover-open')) return;
+    positionOptions();
+    menu.querySelector('[aria-selected=true]').focus({preventScroll:true});
+  });
+  menu.addEventListener('click',e=>{
+    const button=e.target.closest('button');
+    if (!button) return;
+    menu.querySelector('[aria-selected=true]').setAttribute('aria-selected','false');
+    button.setAttribute('aria-selected','true');
+    field.value=button.value;
+    field.querySelector('.selection').innerHTML=button.querySelector('.selection').innerHTML;
+    menu.hidePopover();
+    field.focus({preventScroll:true});
+  });
+  menu.addEventListener('keydown',e=>{
+    if (!['ArrowUp','ArrowDown','Home','End'].includes(e.key)) return;
+    e.preventDefault();
+    const options=[...menu.children];
+    let index=options.indexOf(document.activeElement)+(e.key==='ArrowUp'?-1:1);
+    if (e.key==='Home') index=0;
+    if (e.key==='End') index=options.length-1;
+    options[(index+options.length)%options.length].focus();
+  });
+}
+window.addEventListener('resize',positionOptions);
+document.getElementById('modal').addEventListener('scroll',positionOptions);
+
+
 // PRESET MANAGER (edit status colors/names)
 // ═══════════════════════════════════════════════════════════════════════════
 function openPresetManager() {
@@ -1081,7 +1463,7 @@ function openPresetManager() {
       <h3>Jauns statuss</h3>
       <form onsubmit="handleAddPreset(event)">
         <div class="mgr-add-row" style="margin-bottom:8px;">
-          <input type="text" id="new-preset-emoji" placeholder="🔵" aria-label="Simbols" maxlength="3" required onclick="renderEmojiPicker('new-preset-emoji','preset')">
+          ${iconButton("new-preset-emoji","🔵","#3b82f6")}
           <input type="text" id="new-preset-name" placeholder="Nosaukums" required>
           <input type="color" id="new-preset-color" value="#3b82f6">
         </div>
@@ -1223,7 +1605,7 @@ function escHtml(s) {
 }
 function showToast(msg) {
   const t = document.getElementById('toast');
-  t.textContent = msg;
+  t.textContent = msg.replace(/\s*(?:✅|🗑️|📤|📥|✎)$|^❌ /gu,'').replace(/^(Tabs .*? pievienots!|.*? pievienots!|Statuss .*? pievienots!) .+$/u,'$1').replace(/^Tabs /,'Kalendārs ').replace(/^Item /,'Aktivitāte ').replace(/^Aktivitāte dzēsts/,'Aktivitāte dzēsta');
   t.classList.add('show');
   clearTimeout(t._timeout);
   t._timeout = setTimeout(() => t.classList.remove('show'), 2000);
@@ -1232,14 +1614,8 @@ function showToast(msg) {
 // ═══════════════════════════════════════════════════════════════════════════
 // KEYBOARD
 // ═══════════════════════════════════════════════════════════════════════════
-document.addEventListener('click', e => {
-  const picker = document.getElementById('emoji-picker-popup');
-  if (picker && picker.style.display === 'block' && !picker.contains(e.target) && e.target !== document.getElementById(activeEmojiTarget)) {
-    picker.style.display = 'none';
-  }
-});
-
 document.addEventListener('keydown', e => {
+  if (picker.open || document.querySelector('#activity-options:popover-open')) return;
   if (e.key === 'Escape') {
     closeModal(); closeTabManager(); closeItemManager(); closePresetManager();
   }
