@@ -37,8 +37,6 @@ header { background:#14161c; border-bottom:1px solid var(--border) }
 nav { min-width:0; gap:12px; height:100% }
 .tabs-scroll { gap:6px; height:100%; align-items:stretch; overflow-x:auto; scrollbar-width:thin; scrollbar-color:var(--border-light) transparent }
 .tab-pill { border-radius:0; white-space:nowrap; padding:0 16px; font-size:14px; font-weight:550; position:relative }
-.tab-pill.active { color:var(--accent); background:linear-gradient(transparent 8%,#ff943c10) }
-.tab-pill.active:after { content:''; position:absolute; inset:auto 0 0; height:3px; border-radius:3px 3px 0 0; background:var(--accent) }
 .tab-pill:focus-visible { outline-offset:-4px }
 .tab-pill .icon { width:20px; height:20px }
 .files { margin-left:auto; gap:8px }
@@ -66,7 +64,6 @@ h1 span { color:var(--text-muted); font-weight:450 }
 .weekdays abbr { display:none }
 .cal-grid {
   flex:1;
-  grid-auto-rows:minmax(clamp(93px,calc((100svh - 281px)/var(--weeks)),150px),auto);
 }
 .day-cell,.other-month { border-radius:13px }
 .other-month { background:repeating-linear-gradient(135deg,#15181f 0 1px,transparent 1px 8px); border:1px solid #191c23 }
@@ -195,7 +192,6 @@ input[type=color]::-webkit-color-swatch { border:none; border-radius:5px }
 @media (min-width:1001px) and (max-height:800px) {
   .top-bar { height:64px }
   .month-nav { margin-bottom:14px }
-  .cal-grid { grid-auto-rows:minmax(clamp(83px,calc((100svh - 244px)/var(--weeks)),120px),auto) }
   .panel { padding:16px 19px }
   .ring { margin:10px auto; width:135px }
   .legend { gap:7px }
@@ -215,7 +211,7 @@ input[type=color]::-webkit-color-swatch { border:none; border-radius:5px }
   main.wrap { grid-template-columns:100% }
   aside { display:grid; grid-template-columns:1fr 1fr; align-items:start }
   .ring { width:136px }
-  .cal-grid { grid-auto-rows:minmax(92px,auto) }
+  .cal-grid { grid-auto-rows:minmax(clamp(62px,calc((100svh - 234px)/var(--weeks)),92px),auto) }
   .top-bar { height:66px }
 }
 @media (max-width:800px) {
@@ -243,7 +239,7 @@ input[type=color]::-webkit-color-swatch { border:none; border-radius:5px }
   .wrap { width:calc(100% - 24px) }
   .weekdays { margin-bottom:8px; font-size:12px }
   .day-cell,.other-month { border-radius:9px }
-  .cal-grid { grid-auto-rows:minmax(68px,auto) }
+  .cal-grid { grid-auto-rows:minmax(clamp(48px,calc((100svh - 236px)/var(--weeks)),68px),auto) }
   .day-cell { padding:5px 3px; gap:3px }
   .dc-head { padding:0 2px; height:20px }
   .dc-head .dot { width:6px; height:6px }
@@ -306,12 +302,16 @@ header {
 .tab-pill .icon { width:19px; height:19px }
 .tab-pill:hover { background:color-mix(in srgb,var(--tint) 9%,transparent); color:white }
 .tab-pill.active {
-  background:linear-gradient(112deg,color-mix(in srgb,var(--tint) 23%,#141925),color-mix(in srgb,var(--tint) 8%,#181b28));
-  border-color:color-mix(in srgb,var(--tint) 45%,transparent); color:#f8fffe;
-  box-shadow:inset 0 1px 0 #ffffff0f,0 3px 14px color-mix(in srgb,var(--tint) 7%,transparent);
+  color:#0d1420; background:color-mix(in srgb,var(--tint) 74%,white);
+  border-color:color-mix(in srgb,var(--tint) 54%,white); font-weight:720;
+  box-shadow:0 3px 15px color-mix(in srgb,var(--tint) 18%,transparent);
 }
-.tab-pill.active:after { display:none }
-.active .tab-symbol { background:var(--tint); color:#131b23 }
+.tab-pill.active::after {
+  content:''; width:10px; height:5px; flex:none; margin:-3px 0 0 3px;
+  border:solid currentColor; border-width:0 0 2.5px 2.5px; transform:rotate(-45deg);
+}
+.tab-pill.active .tab-symbol { background:#101728; color:color-mix(in srgb,var(--tint) 72%,white) }
+.tab-pill.active:focus-visible { outline-color:#121520 }
 .tab-add { color:#c2baf4; border-color:#4b4760; background:#b196ff0a }
 .files [data-icon=download] .icon { color:#61dfc7 }
 .files [data-icon=upload] .icon { color:#b79eff }
@@ -320,6 +320,7 @@ header {
   .tabs-scroll { gap:2px }
   .tab-symbol { width:21px; height:23px; border-radius:6px; background:none }
   .tab-pill .icon { width:16px; height:16px }
+  .tab-pill.active::after { margin-left:0; width:8px; height:4px; border-width:0 0 2px 2px }
 }
 /* Icon selection */
 .icon-field,.activity-symbol {
@@ -389,6 +390,94 @@ header {
 #activity-options button:is(:hover,:focus) { background:#ffffff0b; outline:none; border-color:#ffffff18 }
 @media (max-width:680px) { #add-item { width:100%; flex:auto } }
 
+
+/* The month and the summary share a viewport, not a content height. */
+@media (min-width:1001px) {
+  body { display:grid; grid-template-rows:auto minmax(0,1fr); grid-template-columns:minmax(0,1fr); height:100dvh; min-height:560px }
+  main.wrap { margin-block:0; max-height:1080px; grid-template-rows:minmax(0,1fr); padding-block:clamp(12px,calc(7vh - 29px),40px) }
+  .calendar-wrap,.cal-grid,aside { min-height:0 }
+  .cal-grid { grid-template-rows:repeat(var(--weeks),minmax(0,1fr)) }
+  aside { overflow-y:auto; scrollbar-width:thin; scrollbar-color:var(--border-light) transparent }
+  .panel { flex:1 0 auto }
+  .day-cell { container-type:size; min-height:0 }
+  .dc-head { flex:none }
+  .dc-entries small span { display:none }
+  .dc-entries { flex-direction:var(--flow,column) }
+  .dc-entry { padding:var(--inset,2px 6px); background:var(--fill,color-mix(in srgb,var(--tone) 11%,#10141c66)) }
+  .dc-entry span { display:var(--label,block) }
+  .dc-entries small { flex:none; white-space:nowrap; line-height:16px }
+  .dc-status-text { line-height:15px }
+  aside:has(.activity:nth-child(5)) .panel { padding-block:16px }
+  aside:has(.activity:nth-child(5)) .ring { margin-block:12px; width:clamp(124px,16vh,160px) }
+  aside:has(.activity:nth-child(5)) .legend { gap:8px }
+  aside:has(.activity:nth-child(5)) #items-bar { gap:12px; padding-top:12px }
+  @container (height < 132px) {
+    .dc-status-text:has(+ .dc-entries .dc-entry:nth-child(3)) { -webkit-line-clamp:1 }
+    .dc-entries { gap:2px }
+    .dc-entry { min-height:19px; padding-block:1px }
+  }
+  @container (height < 116px) {
+    .dc-entries:has(small),.dc-status-text + .dc-entries:has(.dc-entry:nth-child(3)) {
+      --flow:row; --inset:0; --fill:none; --label:none; gap:4px;
+    }
+    .dc-status-text:has(+ .dc-entries .dc-entry:nth-child(2)) { -webkit-line-clamp:1 }
+  }
+  @container (height < 90px) {
+    .dc-status-text { -webkit-line-clamp:1 }
+    .dc-entries:has(.dc-entry:nth-child(3)),.dc-status-text + .dc-entries {
+      --flow:row; --inset:0; --fill:none; --label:none; gap:4px;
+    }
+  }
+  @container (height < 70px) {
+    .dc-entries { --flow:row; --inset:0; --fill:none; --label:none; gap:4px }
+    .dc-head { height:18px; margin-bottom:0 }
+    .dc-num { font-size:13px }
+    .today .dc-num { width:21px; height:21px; margin-left:-3px }
+    .dc-status-text { line-height:13px; font-size:11px }
+  }
+  @container (height < 60px) {
+    .dc-status-text:has(+ .dc-entries) { display:none }
+    .dc-head:has(+ .dc-status-text + .dc-entries)::before {
+      content:''; order:1; margin:0 6px 0 auto; width:8px; height:8px;
+      background:repeating-linear-gradient(#c0c6d3 0 1px, transparent 1px 3px);
+    }
+    .dc-head .dot { order:2 }
+  }
+}
+@media (min-width:1001px) and (max-height:820px) {
+  aside:has(.activity:nth-child(5)) .overview {
+    display:flex; align-items:center; gap:12px; padding-top:12px;
+  }
+  aside:has(.activity:nth-child(5)) .ring { flex:none; width:clamp(88px,8vw,116px); margin:0 }
+  .ring strong { font-size:24px }
+  .ring div { font-size:13px }
+  aside:has(.activity:nth-child(5)) .ring small { display:none }
+  aside:has(.activity:nth-child(5)) .legend { flex:1; min-width:0; gap:5px }
+  .legend .metric { gap:7px; font-size:13px }
+}
+@media (min-width:1001px) and (max-height:740px) {
+  .top-bar { height:56px }
+  .month-nav { margin-bottom:7px }
+  .weekdays { margin-bottom:6px }
+  .day-cell { padding:5px 7px; gap:2px }
+  .cal-grid { row-gap:5px }
+  .panel,aside:has(.activity:nth-child(5)) .panel { padding-block:12px }
+  aside, #items-bar,aside:has(.activity:nth-child(5)) #items-bar { gap:9px }
+  .legend,aside:has(.activity:nth-child(5)) .legend { gap:4px }
+}
+@media (min-width:1001px) and (max-height:680px) {
+  #items-bar,aside:has(.activity:nth-child(5)) #items-bar { gap:6px; padding-top:8px }
+  .activity .badge { width:30px; height:30px }
+  .track { margin-top:4px }
+}
+@media (max-width:680px) and (max-height:690px) {
+  .day-cell { padding:4px 2px; gap:1px }
+  .dc-status-text { -webkit-line-clamp:1 }
+  .dc-entry .icon { width:13px; height:13px }
+  .dc-entries small span { display:none }
+  .month-nav { margin-bottom:8px }
+  main.wrap { padding-top:10px }
+}
 
 </style>
 </head>
