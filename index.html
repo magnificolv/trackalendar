@@ -4,396 +4,364 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Trackalendar — Lifestyle Tracker</title>
+<meta name="theme-color" content="#101116">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='3' width='32' height='28' rx='8' fill='%23ff994b'/%3E%3Cpath d='M9 2v5M23 2v5M9 18l5 5 9-10' fill='none' stroke='%23101013' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
-/* ═══════════════════════════════════════════════════════════════════════════
-   TRACKALENDAR v0.2 — Tab-based independent calendars
-   Each tab = separate calendar with own tracking items
-   ═══════════════════════════════════════════════════════════════════════════ */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
-
 :root {
-  --bg: #0b0d14;
-  --bg-card: #131620;
-  --bg-input: #0d0f17;
-  --border: #1e2230;
-  --border-light: #2a2e3a;
-  --text: #e4e7f0;
-  --text-dim: #7880a0;
-  --text-muted: #4a5068;
-  --accent: #f0a040;
-  --radius: 10px;
-  --radius-sm: 6px;
+  color-scheme:dark;
+  --bg:#0e1015; --bg-card:#171a21; --bg-input:#111319;
+  --border:#282b34; --border-light:#333743;
+  --text:#f4f5f9; --text-dim:#a6acbc; --text-muted:#9199ac;
+  --accent:#ff9f56; --radius:18px; --radius-sm:10px;
+  --gap:8px;
+  font: 15px/1.45 'Inter','Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
 }
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  background-image:
-    radial-gradient(ellipse at 20% 0%, rgba(240,160,64,0.04) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 100%, rgba(129,140,248,0.03) 0%, transparent 50%);
+* { box-sizing:border-box; margin:0; padding:0 }
+body { background:var(--bg); color:var(--text); min-height:100vh }
+button,input,textarea,select { color:inherit; font:inherit }
+button {
+  background:none; border:none; display:inline-flex; align-items:center;
+  justify-content:center; gap:8px; cursor:pointer; color:var(--text-dim);
+  border-radius:var(--radius-sm); transition:background .16s,color .16s,border-color .16s,box-shadow .16s;
 }
-
-/* ═══════════ TOP BAR ═══════════ */
-.top-bar {
-  background: var(--bg-card); border-bottom: 1px solid var(--border);
-  padding: 12px 20px; position: sticky; top: 0; z-index: 50;
-  display: flex; align-items: center; gap: 8px;
+button:hover { color:var(--text); background:#ffffff0b }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+.icon { width:19px; height:19px; flex:none; fill:none; stroke:currentColor; stroke-width:1.85; stroke-linecap:round; stroke-linejoin:round }
+.square,.modal-close,.mgr-item button,.me-delete { width:36px; height:36px; flex:none }
+.wrap { margin:auto; width:min(1440px,93%) }
+header { background:#14161c; border-bottom:1px solid var(--border) }
+.top-bar,.app-title,nav,.tabs-scroll,.files,.month-nav,.arrows,.panel-head,h2,.metric,.activity,.dc-head,.dc-entry,.badge { display:flex; align-items:center }
+.top-bar { gap:clamp(20px,3vw,54px); height:76px }
+.app-title { gap:11px; font-size:22px; font-weight:740; letter-spacing:-.85px }
+nav { min-width:0; gap:12px; height:100% }
+.tabs-scroll { gap:6px; height:100%; align-items:stretch; overflow-x:auto; scrollbar-width:thin; scrollbar-color:var(--border-light) transparent }
+.tab-pill { border-radius:0; white-space:nowrap; padding:0 16px; font-size:14px; font-weight:550; position:relative }
+.tab-pill.active { color:var(--accent); background:linear-gradient(transparent 8%,#ff943c10) }
+.tab-pill.active:after { content:''; position:absolute; inset:auto 0 0; height:3px; border-radius:3px 3px 0 0; background:var(--accent) }
+.tab-pill:focus-visible { outline-offset:-4px }
+.tab-pill .icon { width:20px; height:20px }
+.files { margin-left:auto; gap:8px }
+.files button,.btn-today,.arrows button,.tab-add,.item-add {
+  height:36px; border:1px solid var(--border-light); font-weight:550; font-size:13px;
 }
-.app-title {
-  font-size: 1.1rem; font-weight: 700; color: var(--accent);
-  margin-right: 12px; flex-shrink: 0; white-space: nowrap;
+.files button,.btn-today { padding:0 13px }
+.files button .icon,.btn-today .icon { width:17px }
+.files button,.btn-today,.arrows button { color:#d5d9e3; background:#1b1e26 }
+.tab-add,.item-add { width:31px; height:31px; border-radius:9px }
+.files button:hover,.month-nav button:hover,.tab-add:hover,.item-add:hover { background:#292d38; color:white; border-color:#505565 }
+main.wrap {
+  display:grid; grid-template-columns:minmax(0,1fr) clamp(262px,21vw,310px);
+  gap:clamp(20px,2vw,34px); padding:clamp(22px,3.8vh,44px) 0;
 }
-.tabs-scroll {
-  display: flex; gap: 4px; overflow-x: auto; flex: 1;
-  scrollbar-width: none; -ms-overflow-style: none; padding: 2px 0;
-}
-.tabs-scroll::-webkit-scrollbar { display: none; }
-.tab-pill {
-  display: flex; align-items: center; gap: 5px;
-  padding: 6px 14px; border-radius: 20px; font-size: 0.78rem;
-  font-weight: 500; cursor: pointer; transition: all 0.15s;
-  background: transparent; border: 1px solid transparent;
-  color: var(--text-dim); white-space: nowrap; flex-shrink: 0;
-  user-select: none;
-}
-.tab-pill:hover { border-color: var(--border-light); color: var(--text); }
-.tab-pill.active {
-  background: rgba(240,160,64,0.12); border-color: var(--accent);
-  color: var(--accent); font-weight: 600;
-}
-.tab-add {
-  background: transparent; border: 1px dashed var(--border-light);
-  color: var(--text-muted); padding: 6px 10px; border-radius: 50%;
-  font-size: 16px; cursor: pointer; flex-shrink: 0; width: 32px; height: 32px;
-  display: flex; align-items: center; justify-content: center;
-  transition: all 0.15s;
-}
-.tab-add:hover { border-color: var(--accent); color: var(--accent); }
-
-/* ═══════════ HEADER (month nav + items) ═══════════ */
-.header {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 16px 24px 10px; max-width: 1100px; margin: 0 auto;
-  flex-wrap: wrap; gap: 10px;
-}
-.month-nav { display: flex; align-items: center; gap: 10px; }
-.month-nav button {
-  background: var(--bg-card); border: 1px solid var(--border);
-  color: var(--text-dim); width: 34px; height: 34px; border-radius: 50%;
-  font-size: 16px; cursor: pointer; display: flex; align-items: center;
-  justify-content: center; transition: all 0.15s;
-}
-.month-nav button:hover { border-color: var(--accent); color: var(--accent); }
-.month-title {
-  font-size: 1.25rem; font-weight: 700; color: var(--accent);
-  min-width: 170px; text-align: center; letter-spacing: 0.03em;
-  text-transform: uppercase;
-}
-.btn-today {
-  background: transparent; border: 1px solid var(--border);
-  color: var(--text-dim); padding: 5px 14px; border-radius: 20px;
-  font-size: 0.72rem; cursor: pointer; font-family: inherit;
-}
-.btn-today:hover { border-color: var(--accent); color: var(--accent); }
-
-/* ═══════════ ITEMS LEGEND ═══════════ */
-.items-bar {
-  display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
-}
-.items-label {
-  font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase;
-  letter-spacing: 0.08em; margin-right: 2px;
-}
-.item-pill {
-  display: flex; align-items: center; gap: 4px;
-  padding: 3px 10px; border-radius: 14px; font-size: 0.7rem;
-  background: var(--bg-card); cursor: pointer;
-  transition: all 0.15s; white-space: nowrap; user-select: none;
-}
-.item-pill:hover { filter: brightness(1.3); }
-.item-pill .ip-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
-.item-pill .ip-count { font-size: 0.65rem; margin-left: 2px; opacity: 0.7; }
-.item-add {
-  background: transparent; border: 1px dashed var(--border-light);
-  color: var(--text-muted); padding: 3px 10px; border-radius: 14px;
-  font-size: 0.7rem; cursor: pointer;
-}
-.item-add:hover { border-color: var(--accent); color: var(--accent); }
-
-/* ═══════════ CALENDAR ═══════════ */
-.calendar-wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px 40px; }
-.weekdays {
-  display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px;
-  margin-bottom: 1px;
-}
-.weekday {
-  text-align: center; padding: 10px 4px; font-size: 0.7rem;
-  font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
-  color: var(--text-muted); background: var(--bg-card);
-}
+.calendar-wrap { display:flex; flex-direction:column; min-width:0 }
+.month-nav { gap:22px; margin-bottom:clamp(14px,2.4vh,30px) }
+h1 { font-size:clamp(26px,2.4vw,36px); line-height:1.2; letter-spacing:-.045em; font-weight:690 }
+h1 span { color:var(--text-muted); font-weight:450 }
+.arrows { gap:6px }
+.btn-today { margin-left:auto }
+.btn-today .icon { color:var(--accent) }
+.weekdays,.cal-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:var(--gap) }
+.weekdays { margin-bottom:12px; text-align:center; font-size:13px; font-weight:550; color:var(--text-dim) }
+.weekdays abbr { display:none }
 .cal-grid {
-  display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px;
-  background: var(--border);
+  flex:1;
+  grid-auto-rows:minmax(clamp(93px,calc((100svh - 281px)/var(--weeks)),150px),auto);
 }
-
-/* ═══════════ DAY CELL ═══════════ */
+.day-cell,.other-month { border-radius:13px }
+.other-month { background:repeating-linear-gradient(135deg,#15181f 0 1px,transparent 1px 8px); border:1px solid #191c23 }
 .day-cell {
-  background: var(--bg-card); min-height: 90px; padding: 6px 5px 5px;
-  cursor: pointer; transition: all 0.15s; position: relative;
-  display: flex; flex-direction: column; overflow: hidden;
+  --surface:#191c24;
+  --edge:#272c36;
+  display:flex; flex-direction:column; justify-content:flex-start; align-items:stretch; gap:5px;
+  background:var(--surface); border:1px solid var(--edge);
+  padding:clamp(7px,.72vw,12px); color:var(--text); text-align:left; min-width:0;
 }
-.day-cell:hover { background: #191d2a; }
-.day-cell.today { box-shadow: inset 0 0 0 1px var(--accent); }
-.day-cell.other-month { opacity: 0.25; pointer-events: none; }
-.day-cell .dc-head {
-  display: flex; justify-content: space-between; align-items: flex-start;
-  margin-bottom: 4px; flex-shrink: 0;
+.day-cell.marked {
+  --surface:color-mix(in srgb,var(--tone) 12%,#15171e);
+  --edge:color-mix(in srgb,var(--tone) 22%,#16191f);
 }
-.day-cell .dc-num {
-  font-family: 'JetBrains Mono', monospace; font-size: 14px;
-  font-weight: 600; color: var(--text);
-}
-.day-cell .dc-dow {
-  font-size: 9px; color: var(--text-muted); text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-.day-cell .dc-entries {
-  display: flex; flex-direction: column; gap: 2px; flex: 1; overflow: hidden;
-}
-.day-cell .dc-entry {
-  border-radius: 3px; padding: 2px 5px; font-size: 10px;
-  display: flex; align-items: center; gap: 3px; white-space: nowrap;
-  overflow: hidden; text-overflow: ellipsis; flex-shrink: 0;
-  border-left: 2px solid; cursor: pointer;
-}
-.day-cell .dc-entry .dc-emoji { font-size: 10px; flex-shrink: 0; }
-.day-cell .dc-entry .dc-title { font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
-.day-cell .dc-entry .dc-time { margin-left: auto; font-size: 9px; opacity: 0.7; flex-shrink: 0; }
-.day-cell .dc-more {
-  font-size: 9px; color: var(--text-muted); text-align: center;
-  padding: 1px 0; flex-shrink: 0;
-}
-.day-cell.empty-tab {
-  display: flex; align-items: center; justify-content: center;
-  color: var(--text-muted); font-size: 0.7rem;
-}
-
-/* ═══════════ MODAL ═══════════ */
-.modal-overlay {
-  position: fixed; inset: 0; background: rgba(0,0,0,0.7);
-  z-index: 100; display: flex; align-items: center; justify-content: center;
-  backdrop-filter: blur(4px);
-}
-.modal-overlay.hidden { display: none; }
-.modal {
-  background: var(--bg-card); border: 1px solid var(--border-light);
-  border-radius: var(--radius); width: 520px; max-width: 95vw;
-  max-height: 85vh; overflow-y: auto; padding: 24px;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-}
-.modal-header {
-  display: flex; justify-content: space-between; align-items: center;
-  margin-bottom: 20px;
-}
-.modal-header h2 { font-size: 1.15rem; font-weight: 700; }
-.modal-close {
-  background: none; border: none; color: var(--text-dim); font-size: 20px;
-  cursor: pointer; padding: 4px 10px; border-radius: 4px;
-}
-.modal-close:hover { color: var(--text); background: var(--border); }
-
-.modal-entries { margin-bottom: 16px; }
-.modal-entry {
-  display: flex; align-items: center; gap: 10px;
-  padding: 10px 12px; background: var(--bg-input); border-radius: var(--radius-sm);
-  margin-bottom: 6px; border-left: 3px solid;
-}
-.modal-entry .me-emoji { font-size: 1.2rem; flex-shrink: 0; }
-.modal-entry .me-info { flex: 1; min-width: 0; }
-.modal-entry .me-title { font-weight: 600; font-size: 0.88rem; }
-.modal-entry .me-meta { font-size: 0.73rem; color: var(--text-dim); }
-.modal-entry .me-notes { font-size: 0.73rem; color: var(--text-muted); margin-top: 2px; }
-.modal-entry .me-delete {
-  background: none; border: none; color: var(--text-muted); cursor: pointer;
-  padding: 4px 8px; border-radius: 4px; font-size: 15px; flex-shrink: 0;
-}
-.modal-entry .me-delete:hover { color: #f87171; background: rgba(248,113,113,0.1); }
-
-.add-form { border-top: 1px solid var(--border); padding-top: 14px; }
-.add-form h3 { font-size: 0.8rem; color: var(--text-dim); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.05em; }
-.form-row { display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
-.form-row input, .form-row select, .form-row textarea {
-  background: var(--bg-input); border: 1px solid var(--border);
-  color: var(--text); padding: 8px 10px; border-radius: var(--radius-sm);
-  font-family: inherit; font-size: 0.84rem; outline: none;
-}
-.form-row input:focus, .form-row select:focus, .form-row textarea:focus { border-color: var(--accent); }
-.form-row input { flex: 1; min-width: 100px; }
-.form-row select { min-width: 120px; }
-.form-row textarea { width: 100%; resize: vertical; min-height: 45px; }
-
-.btn {
-  background: var(--accent); color: #0b0d14; border: none;
-  padding: 8px 18px; border-radius: var(--radius-sm); font-weight: 600;
-  font-size: 0.84rem; cursor: pointer; font-family: inherit;
-  transition: all 0.15s;
-}
-.btn:hover { filter: brightness(1.1); }
-.btn-ghost {
-  background: transparent; border: 1px solid var(--border);
-  color: var(--text-dim); padding: 7px 14px; font-size: 0.78rem; border-radius: var(--radius-sm);
-  cursor: pointer; font-family: inherit;
-}
-.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
-.btn-danger {
-  background: transparent; border: 1px solid rgba(248,113,113,0.3);
-  color: #f87171; padding: 7px 14px; font-size: 0.78rem; border-radius: var(--radius-sm);
-  cursor: pointer; font-family: inherit;
-}
-.btn-danger:hover { background: rgba(248,113,113,0.1); }
-
-.no-entries {
-  text-align: center; color: var(--text-muted); padding: 20px;
-  font-size: 0.84rem;
-}
-
-/* ═══════════ MANAGER MODALS ═══════════ */
-.mgr-list { margin-bottom: 14px; }
-.mgr-item {
-  display: flex; align-items: center; gap: 10px; padding: 8px 10px;
-  background: var(--bg-input); border-radius: var(--radius-sm); margin-bottom: 4px;
-}
-.mgr-item .mgr-emoji { font-size: 1.1rem; }
-.mgr-item .mgr-name { flex: 1; font-size: 0.84rem; }
-.mgr-item .mgr-color { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--border); }
-.mgr-item button {
-  background: none; border: none; color: var(--text-muted); cursor: pointer;
-  font-size: 14px; padding: 2px 6px;
-}
-.mgr-item button:hover { color: #f87171; }
-.mgr-add-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-.mgr-add-row input { flex: 1; min-width: 80px; }
-.mgr-add-row input[type="color"] { width: 36px; height: 34px; padding: 2px; border-radius: 6px; flex: 0; }
-
-/* ═══════════ TOAST ═══════════ */
-.toast {
-  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
-  background: #34d399; color: #0b0d14; padding: 10px 20px;
-  border-radius: 50px; font-weight: 600; font-size: 0.84rem; z-index: 200;
-  opacity: 0; transition: opacity 0.2s; pointer-events: none;
-}
-.toast.show { opacity: 1; }
-
-/* ═══════════ RESPONSIVE ═══════════ */
-@media (max-width: 768px) {
-  .top-bar { padding: 8px 10px; }
-  .app-title { font-size: 0.9rem; margin-right: 6px; }
-  .tab-pill { padding: 4px 10px; font-size: 0.7rem; }
-  .header { padding: 10px 10px 6px; }
-  .month-title { font-size: 1rem; min-width: 130px; }
-  .day-cell { min-height: 70px; padding: 4px 3px; }
-  .day-cell .dc-num { font-size: 12px; }
-  .day-cell .dc-entry { font-size: 9px; padding: 1px 3px; }
-  .modal { padding: 14px; }
-}
-
-/* ═══════════ PRESET BUTTONS + STATUS ═══════════ */
-.preset-btn {
-  width: 34px; height: 34px; border-radius: 8px; cursor: pointer;
-  font-size: 16px; display: flex; align-items: center; justify-content: center;
-  transition: all 0.15s; padding: 0;
-}
-.preset-btn:hover { transform: scale(1.15); filter: brightness(1.2); }
+.day-cell.today { border-color:var(--accent); box-shadow:inset 0 0 0 .6px var(--accent) }
+.day-cell:hover { background:color-mix(in srgb,var(--surface) 95%,white); border-color:var(--accent) }
+.dc-head { justify-content:space-between; height:22px; padding:0 3px 0 2px; margin-bottom:1px }
+.dc-num { font-size:15px; font-weight:630; line-height:1 }
+.today .dc-num { display:grid; place-items:center; background:var(--accent); width:26px; height:26px; margin-left:-5px; border-radius:50%; color:#21160e }
+.dot { display:block; width:8px; height:8px; border-radius:50%; flex:none; background:var(--tone) }
+.dc-head .dot { box-shadow:0 0 10px color-mix(in srgb,var(--tone) 33%,transparent) }
 .dc-status-text {
-  font-size: 10px; color: var(--text); padding: 1px 4px; margin: 2px 0;
-  text-align: center; line-height: 1.3; overflow: hidden;
-  white-space: pre-wrap; word-break: break-word; font-weight: 500;
-  max-height: 42px;
+  font-size:12px; white-space:pre-wrap; overflow-wrap:anywhere; color:#e4e6ed;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
 }
-.dc-item-icons {
-  display: flex; gap: 1px; flex-wrap: wrap; justify-content: center;
-  padding: 1px 0; margin-top: auto;
+.dc-entries { display:flex; flex-direction:column; min-width:0; gap:4px }
+.dc-entry {
+  border-radius:6px; gap:6px; padding:2px 6px; min-height:21px;
+  font-size:12px; font-weight:570; line-height:1.35;
+  background:color-mix(in srgb,var(--tone) 11%,#10141c66);
+  color:color-mix(in srgb,var(--tone) 72%,white);
 }
-.dc-item-icons span { font-size: 11px; line-height: 1; }
-.breakdown-item { display: inline-flex; }
+.dc-entry .icon { width:15px; height:15px }
+.dc-entry span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.dc-entries small { display:flex; align-items:center; flex-wrap:wrap; gap:3px; font-size:11px; color:var(--text-dim) }
+.dc-entries small .icon { display:block; width:14px; height:14px }
+/* Month summary */
+aside { display:flex; flex-direction:column; gap:16px; min-width:0 }
+.panel { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:clamp(16px,1.55vw,24px) }
+.panel-head { justify-content:space-between; gap:10px }
+h2 { gap:10px; font-size:17px; font-weight:630; letter-spacing:-.35px; overflow-wrap:anywhere }
+h2>.icon { color:var(--accent); width:21px; height:21px }
+.ring { width:clamp(140px,19vh,178px); margin:clamp(14px,2.1vh,26px) auto; position:relative; display:grid; place-items:center }
+.ring svg { width:100%; display:block; transform:rotate(-90deg); fill:none; stroke-width:9 }
+.ring div { position:absolute; text-align:center; color:var(--text-dim); font-size:16px; font-weight:500 }
+.ring strong { font-size:32px; color:var(--text); line-height:1.15; font-weight:670; letter-spacing:-1.3px }
+.ring small { display:block; font-size:12px; margin-top:3px; font-weight:450 }
+.legend,#items-bar { display:grid; gap:clamp(8px,1.35vh,16px) }
+.metric { gap:11px; font-size:14px; color:#d2d6e0; font-weight:500 }
+.metric .dot { width:10px; height:10px }
+.metric span { overflow-wrap:anywhere }
+.metric b { margin-left:auto; color:var(--text); font-weight:630 }
+#items-bar { margin-top:18px; gap:clamp(14px,2vh,22px) }
+.activity { gap:12px }
+.badge,.me-emoji,.mgr-emoji {
+  flex:none; justify-content:center; width:36px; height:36px; border-radius:10px;
+  color:color-mix(in srgb,var(--tone) 80%,white); background:color-mix(in srgb,var(--tone) 13%,transparent);
+}
+.activity-details { flex:1 }
+.track { background:#2b2f3a; border-radius:6px; margin-top:8px }
+.track div { height:4px; background:var(--tone); border-radius:inherit }
+@media (min-width:1001px) {
+  .panel { display:flex; flex-direction:column; flex:auto }
+  .overview,#items-bar { margin-block:auto; padding-top:16px }
+  .overview { padding-top:0 }
+  .ring { margin-block:clamp(16px,2.4vh,30px) }
+}
 
-/* ═══════════ EMOJI PICKER ═══════════ */
-.emoji-picker {
-  display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px;
-  padding: 6px; background: var(--bg-input); border: 1px solid var(--border);
-  border-radius: var(--radius-sm); max-height: 140px; overflow-y: auto;
-  margin-top: 4px;
+/* Dialogs */
+body:has(.modal-overlay:not(.hidden)) { overflow:hidden }
+.modal-overlay {
+  position:fixed; inset:0; z-index:50; display:grid; place-items:center;
+  padding:12px; background:#06070baf; backdrop-filter:blur(6px);
 }
-.emoji-picker span {
-  font-size: 18px; cursor: pointer; padding: 2px; text-align: center;
-  border-radius: 3px; transition: all 0.1s;
+.modal-overlay.hidden { display:none }
+.modal {
+  width:min(510px,100%); min-width:0; max-height:calc(100dvh - 28px); overflow:auto;
+  padding:24px; background:var(--bg-card); border:1px solid var(--border-light); border-radius:22px;
+  box-shadow:0 28px 90px #0007; scrollbar-width:thin;
 }
-.emoji-picker span:hover { background: var(--border); transform: scale(1.2); }
-.emoji-cat-tabs { display: flex; gap: 3px; margin-top: 4px; flex-wrap: wrap; }
-.emoji-cat-tab {
-  font-size: 0.62rem; padding: 2px 8px; border-radius: 10px; cursor: pointer;
-  background: var(--bg-card); border: 1px solid var(--border); color: var(--text-dim);
+.modal-header,.modal-actions,.presets,.form-row,.mgr-add-row,.mgr-item,.modal-entry { display:flex; align-items:center; gap:8px }
+.modal-header { justify-content:space-between; margin-bottom:18px }
+.modal-header h2 { font-size:20px; letter-spacing:-.5px; line-height:1.28 }
+.modal-header h2 small { display:block; font-size:13px; font-weight:450; color:var(--text-dim); letter-spacing:0; margin-top:4px }
+.modal-actions { gap:3px }
+.modal-close { background:#ffffff06 }
+.modal-header .badge { width:42px; height:42px; border-radius:13px }
+.presets { flex-wrap:wrap; gap:6px; margin-bottom:12px }
+.preset-btn,.clear-status {
+  min-height:34px; padding:5px 9px; font-size:13px; font-weight:550; border-radius:9px;
+  border:1px solid var(--border-light); gap:6px; overflow-wrap:anywhere; max-width:100%;
 }
-.emoji-cat-tab:hover, .emoji-cat-tab.active { border-color: var(--accent); color: var(--accent); }
+.preset-btn { color:#e7e9ef; background:color-mix(in srgb,var(--tone) 10%,var(--bg-input)) }
+.preset-btn:hover,.preset-btn[aria-pressed=true] { border-color:var(--tone); background:color-mix(in srgb,var(--tone) 22%,var(--bg-input)) }
+.preset-btn .icon,.clear-status .icon { width:15px; height:15px }
+.modal-entry,.mgr-item { padding:9px; border-radius:12px; margin-top:6px; background:#20232c; gap:10px }
+.me-info,.mgr-name { flex:1; min-width:0; overflow-wrap:anywhere; font-size:14px; font-weight:550 }
+.mgr-color { width:12px; height:12px; border-radius:50%; flex:none }
+.me-notes { color:var(--text-dim); font-size:13px; white-space:pre-wrap; font-weight:400; margin-top:3px }
+.me-emoji,.mgr-emoji { display:grid; place-items:center }
+.mgr-item button .icon,.me-delete .icon { width:17px }
+.me-delete:hover,.mgr-item button[onclick^="delete"]:hover { color:#ff858c; background:#ff858c12 }
+.modal-entries { margin-top:14px }
+.no-entries { text-align:center; font-size:14px; color:var(--text-dim); padding:12px }
+.add-form { margin-top:20px; padding-top:18px; border-top:1px solid var(--border-light) }
+h3 { margin-bottom:12px; font-size:15px; font-weight:610 }
+input,select,textarea {
+  min-width:0; width:100%; border:1px solid var(--border-light); background:var(--bg-input);
+  border-radius:10px; padding:10px; font-size:14px; outline:none;
 }
+input:focus,select:focus,textarea:focus { border-color:var(--accent); outline:none }
+textarea { display:block; resize:vertical; min-height:62px; max-height:180px }
+#status-text { min-height:52px }
+input::placeholder,textarea::placeholder { color:var(--text-muted) }
+.form-row,.mgr-add-row { margin-bottom:10px }
+.form-row select { width:42%; flex:none }
+input[type=color],input[id$="-emoji"] { flex:none; width:46px; height:42px; padding:4px; cursor:pointer; font-size:18px; text-align:center }
+input[type=color]::-webkit-color-swatch { border:none; border-radius:5px }
+.mgr-item:has(input) { gap:5px }
+.mgr-item input[type=color],.mgr-item input[id$="-emoji"] { width:36px; height:36px }
+.btn,.mgr-item .save { background:var(--accent); color:#23170e; font-weight:650 }
+.btn { width:100%; min-height:42px; font-size:14px }
+.btn:hover,.mgr-item .save:hover { background:#ffb16e; color:#201307 }
+.toast { position:fixed; bottom:26px; left:50%; transform:translateX(-50%); z-index:200; box-shadow:0 6px 26px #0006; color:var(--text); background:#282d37; border:1px solid #444a57; border-radius:12px; padding:12px 20px; opacity:0; pointer-events:none; transition:opacity .2s; font-size:14px }
+.toast.show { opacity:1 }
+#emoji-picker-popup { max-width:calc(100vw - 20px); max-height:calc(100dvh - 20px); overflow:auto }
+.emoji-cat-tabs,.emoji-picker { display:grid; grid-template-columns:repeat(7,1fr); gap:3px }
+.emoji-cat-tabs { padding-bottom:6px; border-bottom:1px solid var(--border-light); margin-bottom:6px }
+.emoji-picker button,.emoji-cat-tab { min-height:33px; border-radius:7px; font-size:18px }
+.emoji-cat-tab.active { background:#ff9f5626; color:var(--accent) }
+@media (min-width:1001px) and (max-height:800px) {
+  .top-bar { height:64px }
+  .month-nav { margin-bottom:14px }
+  .cal-grid { grid-auto-rows:minmax(clamp(83px,calc((100svh - 244px)/var(--weeks)),120px),auto) }
+  .panel { padding:16px 19px }
+  .ring { margin:10px auto; width:135px }
+  .legend { gap:7px }
+  #items-bar { gap:14px; padding-top:14px }
+  .day-cell { padding:7px 9px; gap:3px }
+  .dc-entries { gap:2px }
+  .dc-entry { min-height:19px; padding:1px 5px }
+}
+@media (max-width:1180px) {
+  .wrap { width:95% }
+  .files span { display:none }
+  .files button { padding:0; width:36px }
+  .tab-pill { padding:0 10px }
+  :root { --gap:6px }
+}
+@media (max-width:1000px) {
+  main.wrap { grid-template-columns:100% }
+  aside { display:grid; grid-template-columns:1fr 1fr; align-items:start }
+  .ring { width:136px }
+  .cal-grid { grid-auto-rows:minmax(92px,auto) }
+  .top-bar { height:66px }
+}
+@media (max-width:800px) {
+  .top-bar { height:auto; flex-wrap:wrap; padding-top:12px; gap:5px }
+  nav { order:3; width:100%; height:52px; gap:8px; justify-content:space-between }
+  .tab-pill { font-size:13px; padding:0 9px; gap:6px }
+  .app-title { font-size:20px }
+  .app-title svg { width:30px }
+  .weekdays span { display:none }
+  .weekdays abbr { display:inline }
+  .dc-entry { font-size:11px; padding:1px 3px; gap:3px }
+  .dc-entry .icon { width:13px }
+  .day-cell { padding:6px 4px }
+  .today .dc-num { margin-left:-3px; width:23px; height:23px }
+  .overview { display:flex; align-items:center; margin-top:15px; gap:16px; flex-wrap:wrap }
+  .legend { flex:1; min-width:118px; gap:6px }
+  .ring { margin:0 auto; width:130px }
+  .ring small { font-size:11px }
+  .ring strong { font-size:26px }
+  .month-nav { gap:14px }
+}
+@media (max-width:680px) {
+  aside { grid-template-columns:1fr }
+  :root { --gap:4px }
+  .wrap { width:calc(100% - 24px) }
+  .weekdays { margin-bottom:8px; font-size:12px }
+  .day-cell,.other-month { border-radius:9px }
+  .cal-grid { grid-auto-rows:minmax(68px,auto) }
+  .day-cell { padding:5px 3px; gap:3px }
+  .dc-head { padding:0 2px; height:20px }
+  .dc-head .dot { width:6px; height:6px }
+  .dc-num { font-size:13px }
+  .today .dc-num { width:20px; height:20px }
+  .dc-status-text { font-size:10px; line-height:1.25 }
+  .dc-entries { flex-flow:row wrap; gap:2px }
+  .dc-entry { padding:0; min-height:16px; background:none; font-size:12px; gap:0 }
+  .dc-entry .icon { width:16px; height:16px }
+  .dc-entry span { display:none }
+  main.wrap { padding-top:18px; gap:16px }
+  h1 { font-size:clamp(18px,5.6vw,26px) }
+  .month-nav { gap:8px; margin-bottom:14px }
+  .arrows { gap:3px }
+  .arrows button,.btn-today { height:33px }
+  .arrows button { width:32px }
+  .btn-today { padding:0 9px; font-size:12px }
+  .btn-today .icon { display:none }
+  .modal { padding:16px }
+  .modal-header h2 { font-size:17px }
+  .modal-header .badge { display:none }
+  .mgr-item { padding:6px; gap:6px }
+  .mgr-item button { width:30px }
+  input,textarea,select { font-size:16px }
+  .form-row { flex-direction:column }
+  .form-row select { width:100% }
+  .toast { width:max-content; max-width:92vw }
+}
+@media (max-width:365px) {
+  .wrap { width:calc(100% - 16px) }
+  .month-nav { gap:4px }
+  .btn-today { padding:0 6px }
+  .arrows button { width:28px }
+  .tab-pill { padding:0 6px }
+  .dc-entry .icon { width:13px }
+  .modal { padding:12px }
+}
+@media (prefers-reduced-motion:reduce) { * { transition:none!important } }
+
+
 </style>
 </head>
 <body>
-
-<!-- ═══════════ TOP TAB BAR ═══════════ -->
-<div class="top-bar">
-  <span class="app-title">Trackalendar</span>
-  <div class="tabs-scroll" id="tabs-bar"></div>
-  <button class="tab-add" onclick="openTabManager()" title="Pievienot tab">+</button>
-</div>
-
-<!-- ═══════════ HEADER ═══════════ -->
-<div class="header">
-  <div class="month-nav">
-    <button onclick="prevMonth()" title="Iepriekšējais mēnesis">◀</button>
-    <div class="month-title" id="month-title"></div>
-    <button onclick="nextMonth()" title="Nākamais mēnesis">▶</button>
-    <button class="btn-today" onclick="exportData()" title="Eksportēt datus">📤</button><button class="btn-today" onclick="importData()" title="Importēt datus">📥</button>
+<header>
+  <div class="top-bar wrap">
+    <div class="app-title">
+      <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true">
+        <defs><linearGradient id="sun" x2=".7" y2="1"><stop stop-color="#ffbf65"/><stop offset="1" stop-color="#ff793e"/></linearGradient></defs>
+        <rect x="1" y="4" width="34" height="31" rx="9" fill="url(#sun)"/>
+        <path d="M10 3v5m16-5v5" stroke="#151519" stroke-linecap="round" stroke-width="5.8"/>
+        <path d="M10 2v5m16-5v5" stroke="#ffb258" stroke-linecap="round" stroke-width="3.3"/>
+        <path d="m10.5 20 5.2 5.2 10-11" stroke="#201916" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>Trackalendar
+    </div>
+    <nav aria-label="Kalendāri">
+      <div class="tabs-scroll" id="tabs-bar"></div>
+      <button class="square tab-add" onclick="openTabManager()" title="Pārvaldīt kalendārus" data-icon="plus"></button>
+    </nav>
+    <div class="files">
+      <button onclick="exportData()" title="Eksportēt datus" data-icon="download"><span>Eksportēt</span></button>
+      <button onclick="importData()" title="Importēt datus" data-icon="upload"><span>Importēt</span></button>
+    </div>
   </div>
-  <div class="items-bar" id="items-bar"></div>
-</div>
-
-<!-- ═══════════ CALENDAR ═══════════ -->
-<div class="calendar-wrap">
-  <div class="weekdays" id="weekdays"></div>
-  <div class="cal-grid" id="cal-grid"></div>
-  <div id="breakdown" style="margin-top:10px;"></div>
-</div>
+</header>
+<main class="wrap">
+  <section class="calendar-wrap" aria-labelledby="month-title">
+    <div class="month-nav">
+      <h1 id="month-title" aria-live="polite"></h1>
+      <div class="arrows">
+        <button class="square" onclick="prevMonth()" title="Iepriekšējais mēnesis" data-icon="left"></button>
+        <button class="square" onclick="nextMonth()" title="Nākamais mēnesis" data-icon="right"></button>
+      </div>
+      <button class="btn-today" onclick="goToday()" data-icon="calendar" title="Atvērt pašreizējo mēnesi">Šodien</button>
+    </div>
+    <div class="weekdays" id="weekdays"></div>
+    <div class="cal-grid" id="cal-grid"></div>
+  </section>
+  <aside>
+    <section class="panel" id="breakdown"></section>
+    <section class="panel">
+      <div class="panel-head"><h2 data-icon="pulse">Aktivitātes</h2>
+        <button class="square item-add" onclick="openItemManager()" title="Pārvaldīt aktivitātes" data-icon="plus"></button>
+      </div>
+      <div id="items-bar"></div>
+    </section>
+  </aside>
+</main>
 
 <!-- ═══════════ DAY MODAL ═══════════ -->
 <div class="modal-overlay hidden" id="modal-overlay" onclick="if(event.target===this)closeModal()">
-  <div class="modal" id="modal"></div>
+  <div role="dialog" aria-modal="true" class="modal" id="modal"></div>
 </div>
 
 <!-- ═══════════ TAB MANAGER MODAL ═══════════ -->
 <div class="modal-overlay hidden" id="tab-mgr-overlay" onclick="if(event.target===this)closeTabManager()">
-  <div class="modal" id="tab-mgr-modal"></div>
+  <div role="dialog" aria-modal="true" class="modal" id="tab-mgr-modal"></div>
 </div>
 
 <!-- ═══════════ ITEMS MANAGER MODAL ═══════════ -->
 <div class="modal-overlay hidden" id="item-mgr-overlay" onclick="if(event.target===this)closeItemManager()">
-  <div class="modal" id="item-mgr-modal"></div>
+  <div role="dialog" aria-modal="true" class="modal" id="item-mgr-modal"></div>
 </div>
 
 <!-- ═══════════ PRESET MANAGER MODAL ═══════════ -->
 <div class="modal-overlay hidden" id="preset-mgr-overlay" onclick="if(event.target===this)closePresetManager()">
-  <div class="modal" id="preset-mgr-modal"></div>
+  <div role="dialog" aria-modal="true" class="modal" id="preset-mgr-modal"></div>
 </div>
 
 <!-- ═══════════ EMOJI PICKER (global) ═══════════ -->
 <div id="emoji-picker-popup" style="display:none;position:fixed;z-index:300;background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius);padding:8px;box-shadow:0 10px 40px rgba(0,0,0,0.5);width:280px;" onclick="event.stopPropagation()"></div>
 
 <!-- ═══════════ TOAST ═══════════ -->
-<div class="toast" id="toast"></div>
+<div class="toast" role="status" id="toast"></div>
 
 <script>
 // ═══════════════════════════════════════════════════════════════════════════
@@ -542,16 +510,84 @@ function getActiveItems() {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-// RENDER: TABS BAR
-// ═══════════════════════════════════════════════════════════════════════════
+// Inline icons keep the calendar usable offline. Stored symbols stay editable as entered.
+const paths = {
+  left:'M15 5l-7 7 7 7', right:'M9 5l7 7-7 7', close:'M6 6l12 12M6 18L18 6',
+  plus:'M12 5v14M5 12h14', check:'m4 12 5 5L20 6',
+  download:'M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4',
+  upload:'M12 15V3m-5 5 5-5 5 5M4 15v4q0 2 2 2h12q2 0 2-2v-4',
+  calendar:'M6 5h12q3 0 3 3v10q0 3-3 3H6q-3 0-3-3V8q0-3 3-3ZM8 3v4m8-4v4M3 10h18m-14 5h2v2H7z',
+  chart:'M10 3a9 9 0 1 0 11 11H10ZM14 2v8h8a9 9 0 0 0-8-8Z',
+  pulse:'M2 12h5l3-9 4 18 3-9h5', edit:'m4 15 12-12q1-1 2 0l3 3q1 1 0 2L9 20l-6 1Zm10-10 5 5',
+  trash:'M3 6h18M9 6V3h6v3m-10 0 1 14q0 1 2 1h8q2 0 2-1l1-14m-9 4v7m4-7v7',
+  sliders:'M3 7h3m5 0h10M3 17h10m5 0h3M6 7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M13 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0',
+  gym:'m3 9 6-6 2 2-6 6zM13 19l6-6 2 2-6 6zM8 8l8 8M2 6l4-4m12 20 4-4M4 4 2.5 2.5M20 20l1.5 1.5',
+  heart:'M12 21 3.8 13C-2 6 6.7 0 12 6.5 17.3 0 26 6 20.2 13Z',
+  health:'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M8 12h8M12 8v8',
+  home:'M3 10 12 2l9 8v11h-6v-8H9v8H3Z',
+  apple:'M12 8C1 1 1 15 7 21q2 1 5 0 3 1 5 0C23 15 23 1 12 8ZM12 8Q12 2 17 2M12 8 9 4',
+  bars:'M4 20V10h3v10zm7 0V4h3v16zm7 0V8h3v12z',
+  brain:'M12 5C11 1 5 1 5 7c-3 1-4 5-1.6 7-1 4 2 6 4 6 2 3 4.6 1 4.6-1zm0 0c1-4 7-4 7 2 3 1 4 5 1.6 7 1 4-2 6-4 6-2 3-4.6 1-4.6-1M5 7q0 2 2 2m12-2q0 2-2 2M8 16q0-3 4-3m4 3q0-3-4-3',
+  steak:'M3 13Q1 8 6 5C11 1 21 3 21 9q0 4-5 5l-3 1q-2 5-6 4t-4-6ZM3 12v4q1 6 6 6 4 0 6-5 6-1 6-6V9M7 9a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+  yoga:'M10 5a2 2 0 1 0 4 0 2 2 0 1 0-4 0M2 9l7 1h6l7-1m-10 1v5l-5 6m5-6 5 6',
+  book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',
+  laptop:'M4 16V5q0-1 1-1h14q1 0 1 1v11ZM4 16l-3 4h22l-3-4m-10-6 1-1m3 2-1 1',
+  moon:'M21 14A9 9 0 1 1 10 3a8 8 0 0 0 11 11Z',
+  food:'M3 3v6q0 3 4 3t4-3V3M7 3v18m13 0V3q-5 3-5 11h5',
+  smile:'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M9 10h.2m5.6 0h.2M8 14q4 5 8 0',
+  work:'M5 7h14q2 0 2 2v9q0 2-2 2H5q-2 0-2-2V9q0-2 2-2ZM9 7V4h6v3M3 12q9 4 18 0M12 13v3',
+  game:'M8 6h8q4 0 5 6l1 5q0 5-6-1H8q-6 6-6 1l1-5q1-6 5-6ZM6 11h4m-2-2v4m7-1h.1M18 10h.1',
+  star:'m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',
+  spark:'m10 4 2.5 6.5L19 13l-6.5 2.5L10 22l-2.5-6.5L1 13l6.5-2.5zM19 2v6m-3-3h6',
+  bolt:'M14 2 4 14h7l-1 8 10-12h-7z', drop:'M12 2Q5 11 5 15a7 7 0 0 0 14 0Q19 11 12 2Z',
+  scales:'M3 7q0-4 4-4h10q4 0 4 4v10q0 4-4 4H7q-4 0-4-4ZM8 8q4-3 8 0l-2 4h-4Zm4 4 1-3',
+  run:'M14 4a2 2 0 1 0 4 0 2 2 0 1 0-4 0M5 11l3-4 5 1 3 4h5m-8-4-3 7 5 2 1 5m-6-7-3 4H2',
+  target:'M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0M8 12a4 4 0 1 0 8 0 4 4 0 0 0-8 0',
+  music:'M9 18V5l12-2v13M9 18a3 3 0 1 0-6 0 3 3 0 1 0 6 0m12-2a3 3 0 1 0-6 0 3 3 0 1 0 6 0'
+};
+function icon(key) {
+  return `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[key]}"/></svg>`;
+}
+const glyphs = {
+  '💪':'gym','🏋':'gym','💕':'heart','❤️':'heart','❤':'heart','🤍':'heart','💖':'heart','🧠':'brain',
+  '🥩':'steak','🤸':'yoga','🧘':'yoga','📚':'book','📖':'book','💻':'laptop','🌙':'moon','😴':'moon',
+  '🍽':'food','😊':'smile','💼':'work','🎮':'game','🎉':'spark','✨':'spark','⭐':'star','⚡':'bolt',
+  '💧':'drop','⚖':'scales','🏃':'run','🎯':'target','🎵':'music','📅':'calendar','✅':'check',
+  '🍎':'apple','🏠':'home','📊':'bars'
+};
+function symbol(raw) {
+  const key = glyphs[String(raw).replaceAll('\uFE0F','')];
+  return key && paths[key] ? icon(key) : escHtml(raw);
+}
+function tone(raw) {
+  const hex = /^#[0-9a-f]{6}$/i.test(raw) ? raw : '#8794a9';
+  // Lift dark custom colours on graphite without changing the saved palette.
+  const rgb = [1,3,5].map(i => parseInt(hex.slice(i,i+2),16));
+  const top = Math.max(...rgb);
+  const lift = Math.max(0, 1 - top / 250);
+  const spread = top - Math.min(...rgb);
+  return 'rgb(' + rgb.map(c => Math.round(c + lift * (105 + 115 * (c - top + spread) / Math.max(80,spread)))).join(' ') + ')';
+}
+document.querySelectorAll('[data-icon]').forEach(el => {
+  el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon));
+  if (!el.textContent.trim()) el.setAttribute('aria-label',el.title);
+});
+
 function renderTabs() {
   const el = document.getElementById('tabs-bar');
   el.innerHTML = DATA.tabs.map(t => {
-    const active = t.id === DATA.activeTab ? ' active' : '';
-    return `<div class="tab-pill${active}" onclick="switchTab('${t.id}')">
-      <span>${t.emoji}</span> ${t.name}
-    </div>`;
+    const active = t.id === DATA.activeTab;
+    return `<button class="tab-pill${active ? ' active' : ''}" aria-pressed="${active}" onclick="switchTab('${t.id}')">
+      ${t.id==='health' && t.emoji==='❤️' ? icon('health') : symbol(t.emoji)} ${escHtml(t.name)}
+    </button>`;
   }).join('');
+  const current = el.querySelector('.active');
+  if (current) {
+    const bounds = current.getBoundingClientRect();
+    const view = el.getBoundingClientRect();
+    if (bounds.right > view.right) el.scrollLeft += bounds.right - view.right;
+    else if (bounds.left < view.left) el.scrollLeft += bounds.left - view.left;
+  }
 }
 
 function switchTab(tabId) {
@@ -560,190 +596,187 @@ function switchTab(tabId) {
   goToday();
 }
 
-// ═══════════════════════════════════════════════════════════════════════════
-// RENDER: ITEMS BAR (legend for active tab)
-// ═══════════════════════════════════════════════════════════════════════════
 function renderItemsBar() {
-  const el = document.getElementById('items-bar');
   const items = getActiveItems();
-  const tab = activeTab();
-  if (!tab) { el.innerHTML = ''; return; }
-
-  let html = '<span class="items-label">Tracking</span>';
-  items.forEach(item => {
-    html += `<div class="item-pill" style="background:${hexToRgba(item.color,0.15)};border:1px solid ${hexToRgba(item.color,0.3)};">
-      <span class="ip-dot" style="background:${item.color}"></span>
-      <span>${item.emoji} ${item.name}</span>
-    </div>`;
-  });
-  html += `<button class="item-add" onclick="openItemManager()" title="Pievienot tracking item">+</button>`;
-  el.innerHTML = html;
+  const totals = new Map(items.map(item => [item.id,0]));
+  const days = new Date(currentYear,currentMonth,0).getDate();
+  for (let d=1; d<=days; d++) {
+    for (const e of getDayEntries(currentYear,currentMonth,d)) {
+      if (totals.has(e.itemId)) totals.set(e.itemId,totals.get(e.itemId)+1);
+    }
+  }
+  const max = Math.max(1,...totals.values());
+  document.getElementById('items-bar').innerHTML = items.map(i => `
+    <div class="activity" style="--tone:${tone(i.color)}">
+      <span class="badge">${symbol(i.emoji)}</span>
+      <div class="activity-details">
+        <div class="metric"><span>${escHtml(i.name)}</span><b>${totals.get(i.id)}</b></div>
+        <div class="track"><div style="width:${100*totals.get(i.id)/max}%"></div></div>
+      </div>
+    </div>`).join('') || '<div class="no-entries">Vēl nav aktivitāšu</div>';
 }
 
-// ═══════════════════════════════════════════════════════════════════════════
-// RENDER: CALENDAR
-// ═══════════════════════════════════════════════════════════════════════════
 const DAY_NAMES = ['Pr', 'Ot', 'Tr', 'Ce', 'Pk', 'Se', 'Sv'];
+const WEEKDAYS = ['Pirmdiena','Otrdiena','Trešdiena','Ceturtdiena','Piektdiena','Sestdiena','Svētdiena'];
 const MONTH_NAMES = ['Janvāris','Februāris','Marts','Aprīlis','Maijs','Jūnijs',
                      'Jūlijs','Augusts','Septembris','Oktobris','Novembris','Decembris'];
 
 function renderWeekdays() {
-  document.getElementById('weekdays').innerHTML = DAY_NAMES
-    .map(d => `<div class="weekday">${d}</div>`).join('');
+  document.getElementById('weekdays').innerHTML = WEEKDAYS
+    .map((day,i) => `<div><span>${day}</span><abbr>${DAY_NAMES[i]}</abbr></div>`).join('');
 }
-
-function renderCalendar(y, m) {
+function renderCalendar(y,m) {
   currentYear = y;
   currentMonth = m;
-
-  document.getElementById('month-title').textContent = `${MONTH_NAMES[m-1]} ${y}`;
-
-  const firstDay = new Date(y, m-1, 1);
-  const daysInMonth = new Date(y, m, 0).getDate();
-  let startDow = firstDay.getDay() - 1;
-  if (startDow < 0) startDow = 6;
-
+  document.getElementById('month-title').innerHTML = `${MONTH_NAMES[m-1]} <span>${y}</span>`;
+  const daysInMonth = new Date(y,m,0).getDate();
+  const startDow = (new Date(y,m-1,1).getDay()+6)%7;
   const today = new Date();
-  const todayKey = dayKey(today.getFullYear(), today.getMonth()+1, today.getDate());
-  const md = getMonthData(y, m);
-
-  let html = '';
-  for (let i = 0; i < startDow; i++) {
-    html += '<div class="day-cell other-month"></div>';
-  }
-
-  for (let d = 1; d <= daysInMonth; d++) {
-    const dk = dayKey(y, m, d);
-    const dow = (startDow + d - 1) % 7;
-    const entries = getDayEntries(y, m, d);
-    const isToday = dk === todayKey;
-
-    let cellClass = 'day-cell';
-    if (isToday) cellClass += ' today';
-
-    const status = getDayStatus(y, m, d);
+  const todayKey = dayKey(today.getFullYear(),today.getMonth()+1,today.getDate());
+  const grid = document.getElementById('cal-grid');
+  const weeks = Math.ceil((startDow+daysInMonth)/7);
+  grid.style.setProperty('--weeks', weeks);
+  const filler = '<div class="other-month" aria-hidden="true"></div>';
+  let html = filler.repeat(startDow);
+  for (let d=1; d<=daysInMonth; d++) {
+    const entries = getDayEntries(y,m,d);
+    const isToday = dayKey(y,m,d) === todayKey;
+    const status = getDayStatus(y,m,d);
     const preset = status?.presetId ? getPresetById(status.presetId) : null;
-    const statusColor = preset?.color || null;
-    const cellStyle = statusColor ? `background:${hexToRgba(statusColor,0.30)};box-shadow:inset 0 0 0 1px ${hexToRgba(statusColor,0.5)};` : '';
-
-    let inner = `<div class="dc-head"><span class="dc-num">${d}</span><span class="dc-dow">${DAY_NAMES[dow]}</span></div>`;
-    if (status?.text) {
-      inner += `<div class="dc-status-text">${escHtml(status.text)}</div>`;
-    }
-
-    if (entries.length > 0) {
-      inner += '<div class="dc-entries">';
-      const maxShow = 3;
-      entries.slice(0, maxShow).forEach(e => {
-        const item = itemById(DATA.activeTab, e.itemId);
-        const emoji = item ? item.emoji : '📌';
-        const color = item ? item.color : '#666';
-        const title = item ? item.name : '???';
-        inner += `<div class="dc-entry" style="background:${hexToRgba(color,0.15)};border-left-color:${color};color:${color}">
-          <span class="dc-emoji">${emoji}</span>
-          <span class="dc-title">${escHtml(title)}</span>
-        </div>`;
-      });
-      if (entries.length > maxShow) {
-        inner += `<div class="dc-more">+${entries.length - maxShow} vēl</div>`;
-      }
-      inner += '</div>';
-    }
-
-    // Add item emoji icons row
-    if (entries.length > 0) {
-      const uniqueItems = [...new Map(entries.map(e => [e.itemId, itemById(DATA.activeTab, e.itemId)])).values()].filter(Boolean);
-      if (uniqueItems.length > 0) {
-        inner += '<div class="dc-item-icons">';
-        uniqueItems.forEach(item => {
-          inner += `<span title="${escHtml(item.name)}">${item.emoji}</span>`;
-        });
-        inner += '</div>';
-      }
-    }
-
-    html += `<div class="${cellClass}" style="${cellStyle}" onclick="openDay(${y},${m},${d})">${inner}</div>`;
+    const title = [d+'. '+MONTH_NAMES[m-1],preset?.name,status?.text,...entries.map(e=>itemById(DATA.activeTab,e.itemId)?.name)].filter(Boolean).join(' · ');
+    const labels = entries.slice(0,3).map(e => {
+      const item = itemById(DATA.activeTab,e.itemId);
+      return `<span class="dc-entry" style="--tone:${tone(item?.color)}">
+        ${item ? symbol(item.emoji) : icon('target')}<span>${escHtml(item?.name || 'Bez kategorijas')}</span>
+      </span>`;
+    }).join('');
+    const extras = [...new Set(entries.slice(3).map(e=>e.itemId))].map(id=>itemById(DATA.activeTab,id))
+      .filter(Boolean).map(i=>`<span style="color:${tone(i.color)}">${symbol(i.emoji)}</span>`).join('');
+    html += `<button class="day-cell${preset ? ' marked' : ''}${isToday ? ' today' : ''}"
+      style="--tone:${tone(preset?.color)}" onclick="openDay(${y},${m},${d})"
+      ${isToday ? 'aria-current="date"' : ''} title="${escHtml(title)}" aria-label="${escHtml(title)}">
+      <span class="dc-head"><span class="dc-num">${d}</span>${preset ? '<i class="dot"></i>' : ''}</span>
+      ${status?.text ? `<span class="dc-status-text">${escHtml(status.text)}</span>` : ''}
+      ${labels ? `<span class="dc-entries">${labels}${entries.length>3 ? `<small>+${entries.length-3} ${extras}</small>` : ''}</span>` : ''}
+    </button>`;
   }
-
-  document.getElementById('cal-grid').innerHTML = html;
-  renderBreakdown(y, m);
+  grid.innerHTML = html + filler.repeat(weeks*7-startDow-daysInMonth);
+  renderBreakdown(y,m);
   renderTabs();
   renderItemsBar();
 }
 
-// ═══════════════════════════════════════════════════════════════════════════
+function renderBreakdown(y,m) {
+  const presets = getStatusPresets();
+  const days = new Date(y,m,0).getDate();
+  const counts = new Map(presets.map(p=>[p.id,0]));
+  let total = 0;
+  for (let d=1; d<=days; d++) {
+    const id = getDayStatus(y,m,d)?.presetId;
+    if (counts.has(id)) {
+      counts.set(id,counts.get(id)+1);
+      total++;
+    }
+  }
+  let offset = 0;
+  const arcs = presets.map(p => {
+    const size = counts.get(p.id)*100/days;
+    if (!size) return '';
+    const gap = size===100 ? 0 : .85;
+    const arc = `<circle cx="60" cy="60" r="52" pathLength="100" stroke="${tone(p.color)}"
+      stroke-dasharray="${size-gap} 100" stroke-dashoffset="-${offset+gap/2}"/>`;
+    offset += size;
+    return arc;
+  }).join('');
+  document.getElementById('breakdown').innerHTML = `
+    <div class="panel-head"><h2>${icon('chart')} Mēneša pārskats</h2></div>
+    <div class="overview">
+      <div class="ring">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="52" stroke="var(--border-light)"/>${arcs}
+        </svg>
+        <div><strong>${total}</strong> / ${days}<small>Atzīmētās dienas</small></div>
+      </div>
+      <div class="legend">${presets.map(p => `
+        <div class="metric" style="--tone:${tone(p.color)}"><i class="dot"></i><span>${escHtml(p.name)}</span><b>${counts.get(p.id)}</b></div>`).join('')}
+      </div>
+    </div>`;
+}
+
+
 // MODAL: DAY DETAIL
 // ═══════════════════════════════════════════════════════════════════════════
 function openDay(y, m, d) {
   const entries = getDayEntries(y, m, d);
   const tab = activeTab();
-  const dateStr = `${d}. ${MONTH_NAMES[m-1]} ${y}`;
+  const dateStr = `${d}. ${MONTH_NAMES[m-1].toLowerCase()} ${y}`;
   const dow = new Date(y, m-1, d).getDay();
   const dowName = ['Svētdiena','Pirmdiena','Otrdiena','Trešdiena','Ceturtdiena','Piektdiena','Sestdiena'][dow];
 
   let entriesHtml = '';
   if (entries.length === 0) {
-    entriesHtml = '<div class="no-entries">Nav ierakstu. Pievieno pirmo! 👇</div>';
+    entriesHtml = '<div class="no-entries">Šajā dienā vēl nav ierakstu</div>';
   } else {
     entriesHtml = entries.map(e => {
       const item = itemById(DATA.activeTab, e.itemId);
       const color = item ? item.color : '#666';
       const emoji = item ? item.emoji : '📌';
-      const itemName = item ? item.name : '???';
+      const itemName = item ? item.name : 'Bez kategorijas';
       const notesHtml = e.notes ? `<div class="me-notes">${escHtml(e.notes)}</div>` : '';
-      return `<div class="modal-entry" style="border-left-color:${color}">
-        <span class="me-emoji">${emoji}</span>
+      return `<div class="modal-entry" style="--tone:${tone(color)}">
+        <span class="me-emoji">${symbol(emoji)}</span>
         <div class="me-info">
           <div class="me-title">${escHtml(e.title || '')}${e.title && itemName ? ' • ' : ''}${!e.title ? escHtml(itemName) : ''}<span style="color:var(--text-dim);font-weight:400;font-size:0.75em;">${e.title && itemName ? escHtml(itemName) : ''}</span></div>
           ${notesHtml}
         </div>
-        <button class="me-delete" onclick="event.stopPropagation();deleteEntryAndRefresh(${y},${m},${d},'${e.id}')" title="Dzēst">✕</button>
+        <button class="me-delete" onclick="event.stopPropagation();deleteEntryAndRefresh(${y},${m},${d},'${e.id}')" title="Dzēst">${icon("trash")}</button>
       </div>`;
     }).join('');
   }
 
   const items = getActiveItems();
   const itemOptions = items.map(i =>
-    `<option value="${i.id}">${i.emoji} ${i.name}</option>`
+    `<option value="${i.id}">${escHtml(i.emoji)} ${escHtml(i.name)}</option>`
   ).join('');
 
   const dayStatus = getDayStatus(y, m, d);
   const presets = getStatusPresets();
   const presetBtns = presets.map(p => {
-    const active = dayStatus?.presetId === p.id ? `style="outline:2px solid #fff;outline-offset:1px;"` : '';
-    return `<button ${active} onclick="handleDayStatus(${y},${m},${d},'${p.id}')" title="${escHtml(p.name)}" class="preset-btn" style="background:${hexToRgba(p.color,0.3)};border:1px solid ${hexToRgba(p.color,0.5)};color:${p.color};">${p.emoji}</button>`;
+    const active = dayStatus?.presetId === p.id;
+    const mark = /^[🔴🟠🟡🟢🔵🟣⚫⚪]$/u.test(p.emoji) ? '<i class="dot"></i>' : symbol(p.emoji);
+    return `<button aria-pressed="${active}" onclick="handleDayStatus(${y},${m},${d},'${p.id}')" class="preset-btn" style="--tone:${tone(p.color)}">${mark} ${escHtml(p.name)} ${active ? icon('check') : ''}</button>`;
+
   }).join('');
 
   document.getElementById('modal').innerHTML = `
     <div class="modal-header">
-      <h2>${tab ? tab.emoji : ''} ${dateStr} <span style="color:var(--text-dim);font-weight:400;font-size:0.75em;">${dowName}</span></h2>
-      <div style="display:flex;gap:4px;">
-        <button class="modal-close" onclick="openPresetManager()" title="Rediģēt statusus" style="font-size:14px;padding:4px 8px;">⚙️</button>
-        <button class="modal-close" onclick="closeModal()">✕</button>
+      <h2><span class="badge" style="--tone:${tone(tab?.color)}">${symbol(tab?.emoji)}</span>
+        <span>${dateStr}<small>${dowName} · ${escHtml(tab?.name)}</small></span>
+      </h2>
+      <div class="modal-actions">
+        <button class="modal-close" onclick="openPresetManager()" title="Rediģēt statusus">${icon('sliders')}</button>
+        <button class="modal-close" onclick="closeModal()" title="Aizvērt">${icon('close')}</button>
       </div>
     </div>
-    <div style="display:flex;align-items:center;gap:6px;margin-bottom:14px;padding:8px 12px;background:var(--bg-input);border-radius:var(--radius-sm);flex-wrap:wrap;">
-      <span style="font-size:0.75rem;color:var(--text-dim);margin-right:4px;">Statuss:</span>
+    <div class="presets">
       ${presetBtns}
-      ${dayStatus?.presetId ? `<button onclick="handleDayStatus(${y},${m},${d},null)" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:0.7rem;padding:4px 8px;">✕ Noņemt</button>` : ''}
+      ${dayStatus?.presetId ? `<button onclick="handleDayStatus(${y},${m},${d},null)" class="clear-status">${icon('close')} Noņemt</button>` : ''}
     </div>
-    <div style="margin-bottom:14px;">
-      <textarea id="status-text" placeholder="Īss teksts (redzams kalendārā, Enter=jauna rinda)..."
-        style="width:100%;background:var(--bg-input);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:var(--radius-sm);font-family:inherit;font-size:0.82rem;resize:vertical;min-height:36px;max-height:72px;"
-        onchange="handleDayStatusText(${y},${m},${d},this.value)">${escHtml(dayStatus?.text || '')}</textarea>
-    </div>
+    <textarea id="status-text" rows="2" placeholder="Īsa piezīme kalendārā" aria-label="Piezīme kalendārā"
+      onchange="handleDayStatusText(${y},${m},${d},this.value)">${escHtml(dayStatus?.text || '')}</textarea>
+
     <div class="modal-entries">${entriesHtml}</div>
     <div class="add-form">
-      <h3>➕ Pievienot ierakstu</h3>
+      <h3>Pievienot ierakstu</h3>
       <form onsubmit="handleAddEntry(event,${y},${m},${d})">
         <div class="form-row">
           <select id="add-item">${itemOptions}</select>
-          <input type="text" id="add-title" placeholder="Apraksts (piem., Rīta skrējiens)">
+          <input type="text" id="add-title" placeholder="Apraksts">
         </div>
         <div class="form-row">
-          <textarea id="add-notes" placeholder="Piezīmes..."></textarea>
+          <textarea id="add-notes" placeholder="Piezīmes"></textarea>
         </div>
-        <button type="submit" class="btn">✓ Saglabāt</button>
+        <button type="submit" class="btn">${icon('check')} Saglabāt</button>
       </form>
     </div>
   `;
@@ -792,29 +825,29 @@ function deleteEntryAndRefresh(y, m, d, entryId) {
 function openTabManager() {
   const itemsHtml = DATA.tabs.map(t => `
     <div class="mgr-item" id="tab-row-${t.id}">
-      <span class="mgr-emoji" id="tab-emoji-${t.id}">${t.emoji}</span>
+      <span class="mgr-emoji" style="--tone:${tone(t.color)}" id="tab-emoji-${t.id}">${symbol(t.emoji)}</span>
       <span class="mgr-color" id="tab-color-${t.id}" style="background:${t.color}"></span>
       <span class="mgr-name" id="tab-name-${t.id}">${escHtml(t.name)}</span>
-      <button onclick="startEditTab('${t.id}')" title="Rediģēt" style="color:var(--accent);">✎</button>
-      ${DATA.tabs.length > 1 ? `<button onclick="deleteTab('${t.id}')" title="Dzēst tab">✕</button>` : ''}
+      <button onclick="startEditTab('${t.id}')" title="Rediģēt" >${icon('edit')}</button>
+      ${DATA.tabs.length > 1 ? `<button onclick="deleteTab('${t.id}')" title="Dzēst kalendāru">${icon("trash")}</button>` : ''}
     </div>
   `).join('');
 
   document.getElementById('tab-mgr-modal').innerHTML = `
     <div class="modal-header">
-      <h2>📑 Tab pārvaldība</h2>
-      <button class="modal-close" onclick="closeTabManager()">✕</button>
+      <h2>${icon('calendar')} Kalendāri</h2>
+      <button class="modal-close" onclick="closeTabManager()" title="Aizvērt">${icon("close")}</button>
     </div>
     <div class="mgr-list">${itemsHtml}</div>
     <div class="add-form">
-      <h3>➕ Jauns tabs</h3>
+      <h3>Jauns kalendārs</h3>
       <form onsubmit="handleAddTab(event)">
         <div class="mgr-add-row" style="margin-bottom:8px;">
-          <input type="text" id="new-tab-emoji" placeholder="😎" style="width:50px;text-align:center;font-size:1.1rem;" maxlength="3" required onclick="renderEmojiPicker('new-tab-emoji','tab')">
+          <input type="text" id="new-tab-emoji" placeholder="😎" aria-label="Simbols" maxlength="3" required onclick="renderEmojiPicker('new-tab-emoji','tab')">
           <input type="text" id="new-tab-name" placeholder="Nosaukums" required>
           <input type="color" id="new-tab-color" value="#818cf8">
         </div>
-        <button type="submit" class="btn">✓ Pievienot</button>
+        <button type="submit" class="btn">${icon('plus')} Pievienot</button>
       </form>
     </div>
   `;
@@ -854,17 +887,23 @@ function deleteTab(tabId) {
   goToday();
 }
 
+function editor(kind, data) {
+  const name = {tab:'Tab',item:'Item',preset:'Preset'}[kind];
+  return `
+    <input type="text" id="edit-${kind}-emoji" value="${escHtml(data.emoji)}" maxlength="3" aria-label="Simbols" onclick="renderEmojiPicker('edit-${kind}-emoji','edit-${kind}')">
+    <input type="text" id="edit-${kind}-name" value="${escHtml(data.name)}" aria-label="Nosaukums">
+    <input type="color" id="edit-${kind}-color" value="${data.color}" aria-label="Krāsa">
+    <button class="save" onclick="saveEdit${name}('${data.id}')" title="Saglabāt">${icon('check')}</button>
+    <button onclick="open${name}Manager()" title="Atcelt">${icon('close')}</button>`;
+}
+
+
 function startEditTab(tabId) {
   const tab = tabById(tabId);
   if (!tab) return;
   const row = document.getElementById('tab-row-' + tabId);
   if (!row) return;
-  row.innerHTML =
-    '<input type="text" id="edit-tab-emoji" value="' + tab.emoji + '" style="width:40px;text-align:center;font-size:1.1rem;background:var(--bg-input);border:1px solid var(--border);color:var(--text);border-radius:4px;padding:2px;" maxlength="3">' +
-    '<input type="text" id="edit-tab-name" value="' + escHtml(tab.name) + '" style="flex:1;background:var(--bg-input);border:1px solid var(--border);color:var(--text);border-radius:4px;padding:4px 8px;font-family:inherit;font-size:0.84rem;">' +
-    '<input type="color" id="edit-tab-color" value="' + tab.color + '" style="width:30px;height:28px;border:none;border-radius:4px;cursor:pointer;">' +
-    '<button onclick="saveEditTab(\'' + tabId + '\')" style="background:var(--accent);border:none;color:#0b0d14;padding:4px 10px;border-radius:4px;cursor:pointer;font-weight:600;font-size:0.78rem;">\u2713</button>' +
-    '<button onclick="openTabManager()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:0.78rem;">\u2715</button>';
+  row.innerHTML = editor("tab", tab);
 }
 
 function saveEditTab(tabId) {
@@ -882,35 +921,34 @@ function saveEditTab(tabId) {
 // ITEM MANAGER (tracking items for active tab)
 // ═══════════════════════════════════════════════════════════════════════════
 function openItemManager() {
-  const tab = activeTab();
   const items = getActiveItems();
 
   const itemsHtml = items.map(i => `
     <div class="mgr-item" id="item-row-${i.id}">
-      <span class="mgr-emoji" id="item-emoji-${i.id}">${i.emoji}</span>
+      <span class="mgr-emoji" style="--tone:${tone(i.color)}" id="item-emoji-${i.id}">${symbol(i.emoji)}</span>
       <span class="mgr-color" id="item-color-${i.id}" style="background:${i.color}"></span>
       <span class="mgr-name" id="item-name-${i.id}">${escHtml(i.name)}</span>
-      <button onclick="startEditItem('${i.id}')" title="Rediģēt" style="color:var(--accent);">✎</button>
-      <button onclick="deleteItem('${i.id}')" title="Dzēst">✕</button>
+      <button onclick="startEditItem('${i.id}')" title="Rediģēt" >${icon('edit')}</button>
+      <button onclick="deleteItem('${i.id}')" title="Dzēst">${icon("trash")}</button>
     </div>
   `).join('');
 
   document.getElementById('item-mgr-modal').innerHTML = `
     <div class="modal-header">
-      <h2>🏷️ Tracking itemi: ${tab ? tab.emoji + ' ' + tab.name : ''}</h2>
-      <button class="modal-close" onclick="closeItemManager()">✕</button>
+      <h2>${icon('pulse')} Aktivitātes</h2>
+      <button class="modal-close" onclick="closeItemManager()" title="Aizvērt">${icon("close")}</button>
     </div>
-    <div class="mgr-list">${itemsHtml || '<div class="no-entries">Nav tracking itemu</div>'}</div>
+    <div class="mgr-list">${itemsHtml || '<div class="no-entries">Vēl nav aktivitāšu</div>'}</div>
     <div class="add-form">
-      <h3>➕ Jauns tracking items</h3>
+      <h3>Jauna aktivitāte</h3>
       <form onsubmit="handleAddItem(event)">
         <div class="mgr-add-row" style="margin-bottom:8px;">
-          <input type="text" id="new-item-emoji" placeholder="🏷️" style="width:50px;text-align:center;font-size:1.1rem;" maxlength="3" required onclick="renderEmojiPicker('new-item-emoji','item')">
+          <input type="text" id="new-item-emoji" placeholder="🏷️" aria-label="Simbols" maxlength="3" required onclick="renderEmojiPicker('new-item-emoji','item')">
           <input type="text" id="new-item-name" placeholder="Nosaukums" required>
           <input type="color" id="new-item-color" value="#818cf8">
         </div>
-        
-        <button type="submit" class="btn">✓ Pievienot</button>
+
+        <button type="submit" class="btn">${icon('plus')} Pievienot</button>
       </form>
     </div>
   `;
@@ -956,13 +994,7 @@ function startEditItem(itemId) {
 
   const row = document.getElementById('item-row-' + itemId);
   if (!row) return;
-  row.innerHTML = `
-    <input type="text" id="edit-item-emoji" value="${item.emoji}" style="width:40px;text-align:center;font-size:1.1rem;background:var(--bg-input);border:1px solid var(--border);color:var(--text);border-radius:4px;padding:2px;" maxlength="3" onclick="renderEmojiPicker('edit-item-emoji','edit-item')">
-    <input type="text" id="edit-item-name" value="${escHtml(item.name)}" style="flex:1;background:var(--bg-input);border:1px solid var(--border);color:var(--text);border-radius:4px;padding:4px 8px;font-family:inherit;font-size:0.84rem;">
-    <input type="color" id="edit-item-color" value="${item.color}" style="width:30px;height:28px;border:none;border-radius:4px;cursor:pointer;">
-    <button onclick="saveEditItem('${itemId}')" style="background:var(--accent);border:none;color:#0b0d14;padding:4px 10px;border-radius:4px;cursor:pointer;font-weight:600;font-size:0.78rem;">✓</button>
-    <button onclick="openItemManager()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:0.78rem;">✕</button>
-  `;
+  row.innerHTML = editor("item", item);
 }
 
 function saveEditItem(itemId) {
@@ -977,65 +1009,6 @@ function saveEditItem(itemId) {
   showToast(`"${item.name}" atjaunināts! ✎`);
   openItemManager();
 }
-
-// ═══════════════════════════════════════════════════════════════════════════
-// BREAKDOWN COUNTER
-// ═══════════════════════════════════════════════════════════════════════════
-function renderBreakdown(y, m) {
-  const el = document.getElementById('breakdown');
-  const td = DATA.tabData[DATA.activeTab];
-  if (!td || !td.dayStatuses) { el.innerHTML = ''; return; }
-
-  const presets = getStatusPresets();
-  if (presets.length === 0) { el.innerHTML = ''; return; }
-
-  // Count statuses for current month
-  const counts = {};
-  presets.forEach(p => counts[p.id] = 0);
-  let total = 0;
-
-  const daysInMonth = new Date(y, m, 0).getDate();
-  for (let d = 1; d <= daysInMonth; d++) {
-    const status = getDayStatus(y, m, d);
-    if (status?.presetId) {
-      counts[status.presetId] = (counts[status.presetId] || 0) + 1;
-      total++;
-    }
-  }
-
-  let html = '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:4px 0;">';
-  html += '<span style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;">Stats: </span>';
-  presets.forEach(p => {
-    html += `<div class="breakdown-item">
-      <span style="background:${hexToRgba(p.color,0.25)};border:1px solid ${hexToRgba(p.color,0.4)};color:${p.color};padding:3px 10px;border-radius:14px;font-size:0.7rem;white-space:nowrap;">
-        ${p.emoji} ${p.name}: <b>${counts[p.id]||0}</b>
-      </span>
-    </div>`;
-  });
-  html += `<span style="font-size:0.7rem;color:var(--text-dim);margin-left:4px;">no ${daysInMonth}</span>`;
-  html += '</div>';
-
-  // Item counts
-  const items = getActiveItems();
-  if (items.length > 0) {
-    const itemCounts = {};
-    items.forEach(it => itemCounts[it.id] = 0);
-    for (let d = 1; d <= daysInMonth; d++) {
-      const dayEntries = getDayEntries(y, m, d);
-      dayEntries.forEach(e => {
-        if (itemCounts[e.itemId] !== undefined) itemCounts[e.itemId]++;
-      });
-    }
-    html += '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:2px 0;">';
-      html += '<span style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;">Itemi: </span>';
-      items.forEach(it => {
-          html += '<span style="background:' + hexToRgba(it.color,0.15) + ';border:1px solid ' + hexToRgba(it.color,0.3) + ';color:' + it.color + ';padding:3px 10px;border-radius:14px;font-size:0.7rem;white-space:nowrap;">' + it.emoji + ' ' + it.name + ': <b>' + (itemCounts[it.id]||0) + '</b></span>';
-      });
-      html += '</div>';
-  }
-  el.innerHTML = html;
-}
-
 
 // ═══════════════════════════════════════════════════════════════════════════
 // EMOJI PICKER DATA
@@ -1057,29 +1030,23 @@ function renderEmojiPicker(targetId, containerId) {
   activeEmojiTarget = targetId;
   const picker = document.getElementById('emoji-picker-popup');
   if (!picker) return;
-  
-  // Position near the input
+
+  // Anchor the picker to the current field.
   const input = document.getElementById(targetId);
-  if (input) {
-    const rect = input.getBoundingClientRect();
-    picker.style.left = rect.left + 'px';
-    picker.style.top = (rect.bottom + 4) + 'px';
-  }
-  
   const emojis = EMOJI_CATS[currentEmojiCat] || '';
-  let html = '<div class="emoji-cat-tabs">';
-  Object.keys(EMOJI_CATS).forEach(cat => {
-    const active = cat === currentEmojiCat ? ' active' : '';
-    html += '<span class="emoji-cat-tab' + active + '" onclick="event.stopPropagation();currentEmojiCat=\'' + cat + '\';renderEmojiPicker(\'' + targetId + '\',\'' + containerId + '\');">' + cat.split(' ')[0] + '</span>';
-  });
-  html += '</div>';
-  html += '<div class="emoji-picker">';
-  [...emojis].forEach(e => {
-    html += '<span onclick="event.stopPropagation();pickEmoji(\'' + targetId + '\',\'' + e + '\')">' + e + '</span>';
-  });
-  html += '</div>';
-  picker.innerHTML = html;
+  const categories = Object.keys(EMOJI_CATS).map(cat => `
+    <button class="emoji-cat-tab${cat===currentEmojiCat?' active':''}" title="${cat}" onclick="event.stopPropagation();currentEmojiCat='${cat}';renderEmojiPicker('${targetId}','${containerId}')">${symbol(cat.split(' ')[0])}</button>`);
+  const symbols = typeof Intl.Segmenter === 'function'
+    ? Array.from(new Intl.Segmenter('lv',{granularity:'grapheme'}).segment(emojis),s=>s.segment)
+    : Array.from(emojis).filter(c=>c!=='\uFE0F');
+  picker.innerHTML = `<div class="emoji-cat-tabs">${categories.join('')}</div>
+    <div class="emoji-picker">${symbols.map(e=>`<button title="${e}" onclick="event.stopPropagation();pickEmoji('${targetId}','${e}')">${symbol(e)}</button>`).join('')}</div>`;
   picker.style.display = 'block';
+  const rect = input.getBoundingClientRect();
+  const top = rect.bottom + 5;
+  picker.style.left = Math.max(10, Math.min(rect.left,innerWidth-picker.offsetWidth-10)) + 'px';
+  picker.style.top = Math.max(10, top+picker.offsetHeight < innerHeight-10 ? top : rect.top-picker.offsetHeight-5) + 'px';
+
 }
 
 function pickEmoji(targetId, emoji) {
@@ -1096,30 +1063,30 @@ function openPresetManager() {
   const presets = getStatusPresets();
   const itemsHtml = presets.map(p => `
     <div class="mgr-item" id="preset-row-${p.id}">
-      <span class="mgr-emoji" id="preset-emoji-${p.id}">${p.emoji}</span>
+      <span class="mgr-emoji" style="--tone:${tone(p.color)}" id="preset-emoji-${p.id}">${symbol(p.emoji)}</span>
       <span class="mgr-color" id="preset-color-${p.id}" style="background:${p.color}"></span>
       <span class="mgr-name" id="preset-name-${p.id}">${escHtml(p.name)}</span>
-      <button onclick="startEditPreset('${p.id}')" title="Rediģēt" style="color:var(--accent);">✎</button>
-      <button onclick="deletePreset('${p.id}')" title="Dzēst">✕</button>
+      <button onclick="startEditPreset('${p.id}')" title="Rediģēt" >${icon('edit')}</button>
+      <button onclick="deletePreset('${p.id}')" title="Dzēst">${icon("trash")}</button>
     </div>
   `).join('');
 
   document.getElementById('preset-mgr-modal').innerHTML = `
     <div class="modal-header">
-      <h2>🎨 Statusu rediģēšana</h2>
-      <button class="modal-close" onclick="closePresetManager()">✕</button>
+      <h2>${icon('sliders')} Dienas statusi</h2>
+      <button class="modal-close" onclick="closePresetManager()" title="Aizvērt">${icon("close")}</button>
     </div>
     <div class="mgr-list">${itemsHtml || '<div class="no-entries">Nav statusu</div>'}</div>
     <div class="add-form">
-      <h3>➕ Jauns statuss</h3>
+      <h3>Jauns statuss</h3>
       <form onsubmit="handleAddPreset(event)">
         <div class="mgr-add-row" style="margin-bottom:8px;">
-          <input type="text" id="new-preset-emoji" placeholder="🔵" style="width:50px;text-align:center;font-size:1.1rem;" maxlength="3" required onclick="renderEmojiPicker('new-preset-emoji','preset')">
+          <input type="text" id="new-preset-emoji" placeholder="🔵" aria-label="Simbols" maxlength="3" required onclick="renderEmojiPicker('new-preset-emoji','preset')">
           <input type="text" id="new-preset-name" placeholder="Nosaukums" required>
           <input type="color" id="new-preset-color" value="#3b82f6">
         </div>
-        
-        <button type="submit" class="btn">✓ Pievienot</button>
+
+        <button type="submit" class="btn">${icon('plus')} Pievienot</button>
       </form>
     </div>
   `;
@@ -1169,11 +1136,7 @@ function startEditPreset(presetId) {
   if (!preset) return;
   const row = document.getElementById('preset-row-' + presetId);
   if (!row) return;
-  row.innerHTML = '<input type="text" id="edit-preset-emoji" value="' + preset.emoji + '" style="width:40px;text-align:center;font-size:1.1rem;background:var(--bg-input);border:1px solid var(--border);color:var(--text);border-radius:4px;padding:2px;" maxlength="3" onclick="renderEmojiPicker(&apos;edit-preset-emoji&apos;,&apos;edit-preset&apos;)">' +
-    '<input type="text" id="edit-preset-name" value="' + escHtml(preset.name) + '" style="flex:1;background:var(--bg-input);border:1px solid var(--border);color:var(--text);border-radius:4px;padding:4px 8px;font-family:inherit;font-size:0.84rem;">' +
-    '<input type="color" id="edit-preset-color" value="' + preset.color + '" style="width:30px;height:28px;border:none;border-radius:4px;cursor:pointer;">' +
-    '<button onclick="saveEditPreset(\'' + presetId + '\')" style="background:var(--accent);border:none;color:#0b0d14;padding:4px 10px;border-radius:4px;cursor:pointer;font-weight:600;font-size:0.78rem;">✓</button>' +
-    '<button onclick="openPresetManager()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:0.78rem;">✕</button>';
+  row.innerHTML = editor("preset", preset);
 }
 
 function saveEditPreset(presetId) {
@@ -1256,7 +1219,7 @@ function escHtml(s) {
   if (!s) return '';
   const d = document.createElement('div');
   d.textContent = s;
-  return d.innerHTML;
+  return d.innerHTML.replaceAll('"','&quot;').replaceAll("'","&#39;");
 }
 function showToast(msg) {
   const t = document.getElementById('toast');
