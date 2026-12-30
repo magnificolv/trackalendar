@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Trackalendar — Lifestyle Tracker</title>
 <meta name="theme-color" content="#101116">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='3' width='32' height='28' rx='8' fill='%23ff994b'/%3E%3Cpath d='M9 2v5M23 2v5M9 18l5 5 9-10' fill='none' stroke='%23101013' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='3' width='32' height='28' rx='8' fill='%23818cf8'/%3E%3Cpath d='M9 2v5M23 2v5M9 18l5 5 9-10' fill='none' stroke='%23101013' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root {
   color-scheme:dark;
   --bg:#0e1015; --bg-card:#171a21; --bg-input:#111319;
   --border:#282b34; --border-light:#333743;
   --text:#f4f5f9; --text-dim:#a6acbc; --text-muted:#9199ac;
-  --accent:#ff9f56; --radius:18px; --radius-sm:10px;
+  --accent:#818cf8; accent-color:var(--accent); --radius:18px; --radius-sm:10px;
   --gap:8px;
   font: 15px/1.45 'Inter','Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;
   font-variant-numeric:tabular-nums;
@@ -82,7 +82,7 @@ h1 span { color:var(--text-muted); font-weight:450 }
 .day-cell:hover { background:color-mix(in srgb,var(--surface) 95%,white); border-color:var(--accent) }
 .dc-head { justify-content:space-between; height:22px; padding:0 3px 0 2px; margin-bottom:1px }
 .dc-num { font-size:15px; font-weight:630; line-height:1 }
-.today .dc-num { display:grid; place-items:center; background:var(--accent); width:26px; height:26px; margin-left:-5px; border-radius:50%; color:#21160e }
+.today .dc-num { display:grid; place-items:center; background:var(--accent); width:26px; height:26px; margin-left:-5px; border-radius:50%; color:#101520 }
 .dot { display:block; width:8px; height:8px; border-radius:50%; flex:none; background:var(--tone) }
 .dc-head .dot { box-shadow:0 0 10px color-mix(in srgb,var(--tone) 33%,transparent) }
 .dc-status-text {
@@ -184,9 +184,9 @@ input[type=color],input[id$="-emoji"] { flex:none; width:46px; height:42px; padd
 input[type=color]::-webkit-color-swatch { border:none; border-radius:5px }
 .mgr-item:has(input) { gap:5px }
 .mgr-item input[type=color],.mgr-item input[id$="-emoji"] { width:36px; height:36px }
-.btn,.mgr-item .save { background:var(--accent); color:#23170e; font-weight:650 }
+.btn,.mgr-item .save { background:var(--accent); color:#101520; font-weight:650 }
 .btn { width:100%; min-height:42px; font-size:14px }
-.btn:hover,.mgr-item .save:hover { background:#ffb16e; color:#201307 }
+.btn:hover,.mgr-item .save:hover { background:color-mix(in srgb,var(--accent) 80%,white); color:#101520 }
 .toast { position:fixed; bottom:26px; left:50%; transform:translateX(-50%); z-index:200; box-shadow:0 6px 26px #0006; color:var(--text); background:#282d37; border:1px solid #444a57; border-radius:12px; padding:12px 20px; opacity:0; pointer-events:none; transition:opacity .2s; font-size:14px }
 .toast.show { opacity:1 }
 @media (min-width:1001px) and (max-height:800px) {
@@ -282,8 +282,8 @@ input[type=color]::-webkit-color-swatch { border:none; border-radius:5px }
 
 /* Calendar navigation */
 header {
-  background:radial-gradient(ellipse 42% 180% at 10% -55%,#17656750,transparent),
-    radial-gradient(ellipse 55% 210% at 55% 130%,#44206b42,transparent),
+  background:radial-gradient(ellipse 42% 180% at 10% -55%,color-mix(in srgb,var(--accent) 17%,transparent),transparent),
+    radial-gradient(ellipse 55% 210% at 55% 130%,color-mix(in srgb,var(--accent) 8%,transparent),transparent),
     linear-gradient(110deg,#121c25,#191928 64%,#131822);
   border-bottom-color:#303044;
 }
@@ -312,7 +312,7 @@ header {
 }
 .tab-pill.active .tab-symbol { background:#101728; color:color-mix(in srgb,var(--tint) 72%,white) }
 .tab-pill.active:focus-visible { outline-color:#121520 }
-.tab-add { color:#c2baf4; border-color:#4b4760; background:#b196ff0a }
+.tab-add { color:var(--accent); border-color:color-mix(in srgb,var(--accent) 25%,transparent) }
 .files [data-icon=download] .icon { color:#61dfc7 }
 .files [data-icon=upload] .icon { color:#b79eff }
 @media (max-width:800px) {
@@ -338,9 +338,9 @@ header {
 #emoji-picker-popup::backdrop { background:#060912ad; backdrop-filter:blur(4px) }
 .icon-browser { padding:22px }
 .icon-browser .modal-header { margin-bottom:14px }
-.icon-browser .modal-header .icon { color:#b6a4ff }
+.icon-browser .modal-header .icon { color:var(--accent) }
 .icon-search { display:flex; align-items:center; padding:0 12px; background:var(--bg-input); border:1px solid var(--border-light); border-radius:11px; color:var(--text-dim) }
-.icon-search:focus-within { border-color:#ad9aff }
+.icon-search:focus-within { border-color:var(--accent) }
 #icon-search { background:transparent; color:var(--text); border:none; outline:none }
 .emoji-cat-tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:15px 0 19px }
 .emoji-cat-tab {
@@ -479,6 +479,61 @@ header {
   main.wrap { padding-top:10px }
 }
 
+/* Calendar colours */
+.files .theme-trigger {
+  height:36px; width:36px; flex:none; border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);
+  background:color-mix(in srgb,var(--accent) 9%,transparent); color:var(--accent);
+}
+.files .theme-trigger:hover { color:var(--accent); background:color-mix(in srgb,var(--accent) 18%,transparent) }
+#tab-mgr-modal:has(.tab-editor) .add-form { display:none }
+#tab-mgr-modal .mgr-item:has(.tab-editor) { display:block; padding:14px; background:#1e212b }
+.tab-editor .mgr-add-row { margin-bottom:14px }
+.tab-editor .mgr-add-row .icon-field { width:42px; height:42px }
+#tab-mgr-modal .tab-editor .save,#tab-mgr-modal form .btn {
+  background:var(--preview); color:#101520; font-weight:650;
+}
+#tab-mgr-modal .tab-editor .save:hover,#tab-mgr-modal form .btn:hover {
+  background:color-mix(in srgb,var(--preview) 82%,white);
+}
+.tab-editor .save { width:auto; padding-inline:12px; font-size:14px }
+.tab-editor .save .icon { width:18px }
+.color-choices { margin-block:12px 16px }
+.color-line,.custom-swatch,.color-actions { display:flex; align-items:center; gap:9px }
+.color-line { justify-content:space-between; margin-bottom:8px; color:var(--text); font-weight:600; font-size:14px }
+.custom-swatch { font:12px/1.3 ui-monospace,Consolas,monospace; color:var(--text-dim); cursor:pointer; padding-left:8px }
+#tab-mgr-modal .custom-swatch input { width:34px; height:28px; padding:2px; border-radius:8px }
+.custom-swatch input::-webkit-color-swatch-wrapper { padding:0 }
+.custom-swatch input::-moz-color-swatch { border:none; border-radius:5px }
+.swatches { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:5px }
+#tab-mgr-modal .swatches button {
+  width:100%; height:36px; padding:0; border-radius:10px; color:#111521;
+  background:var(--sample); border:2px solid transparent; background-clip:padding-box;
+}
+#tab-mgr-modal .swatches button:hover { border-color:#ffffff72 }
+#tab-mgr-modal .swatches button[aria-pressed=true] { outline:2px solid var(--sample); outline-offset:0 }
+#tab-mgr-modal .swatches button:focus-visible { outline:2px solid white; outline-offset:1px }
+.swatches [aria-pressed=false] svg { visibility:hidden }
+.swatches .icon { stroke-width:2.7 }
+.color-actions { justify-content:flex-end }
+.color-actions .cancel { width:auto; padding-inline:10px; font-size:14px }
+#tab-mgr-modal .tab-sample {
+  color:var(--sample); border:1px solid #ffffff24; background:var(--sample);
+  width:22px; height:22px; border-radius:50%;
+}
+#tab-mgr-modal .tab-sample:hover { outline:2px solid var(--sample); outline-offset:2px }
+@media (max-width:800px) {
+  .files .theme-trigger { width:32px; height:32px }
+  .files { gap:6px }
+  .files button { width:32px; height:32px }
+}
+@media (max-width:460px) {
+  .swatches { grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px }
+  #tab-mgr-modal .mgr-item:has(.tab-editor) { padding:10px }
+  #tab-mgr-modal .tab-editor .save { width:auto }
+  #tab-mgr-modal .color-actions .cancel { width:auto }
+}
+
+
 </style>
 </head>
 <body>
@@ -486,11 +541,11 @@ header {
   <div class="top-bar wrap">
     <div class="app-title">
       <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true">
-        <defs><linearGradient id="sun" x2=".7" y2="1"><stop stop-color="#ffbf65"/><stop offset="1" stop-color="#ff793e"/></linearGradient></defs>
+        <defs><linearGradient id="sun" x2=".7" y2="1"><stop style="stop-color:color-mix(in srgb,var(--accent) 70%,white)"/><stop offset="1" style="stop-color:var(--accent)"/></linearGradient></defs>
         <rect x="1" y="4" width="34" height="31" rx="9" fill="url(#sun)"/>
         <path d="M10 3v5m16-5v5" stroke="#151519" stroke-linecap="round" stroke-width="5.8"/>
-        <path d="M10 2v5m16-5v5" stroke="#ffb258" stroke-linecap="round" stroke-width="3.3"/>
-        <path d="m10.5 20 5.2 5.2 10-11" stroke="#201916" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M10 2v5m16-5v5" style="stroke:var(--accent)" stroke-linecap="round" stroke-width="3.3"/>
+        <path d="m10.5 20 5.2 5.2 10-11" stroke="#101520" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>Trackalendar
     </div>
     <nav aria-label="Kalendāri">
@@ -498,6 +553,7 @@ header {
       <button class="square tab-add" onclick="openTabManager()" title="Pārvaldīt kalendārus" data-icon="plus"></button>
     </nav>
     <div class="files">
+      <button class="theme-trigger" type="button" title="Mainīt cilnes krāsu" aria-label="Mainīt cilnes krāsu" onclick="editCurrentColor()"></button>
       <button onclick="exportData()" title="Eksportēt datus" data-icon="download"><span>Eksportēt</span></button>
       <button onclick="importData()" title="Importēt datus" data-icon="upload"><span>Importēt</span></button>
     </div>
@@ -951,15 +1007,89 @@ function symbol(raw) {
   if (dotColours[match.key]) return `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="${dotColours[match.key]}" stroke="#ffffff55"/></svg>`;
   return `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">${shapes[match.shape]}</svg>`;
 }
-function tabTint(tab) {
-  const key=cleanKey(tab.emoji);
-  if (tab.color && !['#818cf8','#fb7185'].includes(tab.color.toLowerCase())) return tone(tab.color);
+// Old calendars used an icon-specific tint for the two original defaults.
+// Keep that appearance until the user picks their own colour.
+function tabColor(tab) {
+  const saved = /^#[0-9a-f]{6}$/i.test(tab?.color) ? tab.color.toLowerCase() : '#818cf8';
+  if (!tab || tab.customColor || !['#818cf8','#fb7185'].includes(saved)) return saved;
+  const key = cleanKey(tab.emoji);
   if (['💪','🏋','🏃'].includes(key)) return '#58e5b3';
-  if (['💕','❤️','❤','💖','💞','💗'].includes(key)) return '#ff82ae';
+  if (['💕','❤','💖','💞','💗'].includes(key)) return '#ff82ae';
   if (key==='🧠') return '#b39bff';
-  return tone(tab.color);
+  return saved;
 }
 
+// Keep the chosen hex intact. Lighten only the displayed accent when
+// dark text or a thin line against the calendar would be hard to see.
+function readableAccent(hex) {
+  const rgb = [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
+  for (let step=0; step<=20; step++) {
+    const mix = rgb.map(c=>Math.round(c+(255-c)*step/20));
+    const [r,g,b] = mix.map(c=>c<=10 ? c/3294.6 : ((c/255+.055)/1.055)**2.4);
+    if (.2126*r + .7152*g + .0722*b >= .25)
+      return '#' + mix.map(c=>c.toString(16).padStart(2,'0')).join('');
+  }
+  return '#ffffff';
+}
+function tabTint(tab) { return readableAccent(tabColor(tab)); }
+
+const favicon = document.querySelector('link[rel="icon"]');
+const logoURL = favicon.getAttribute('href');
+function applyAccent(color) {
+  const root = document.documentElement;
+  root.style.setProperty('--accent',color);
+  const nextURL = logoURL.replace('%23818cf8',encodeURIComponent(color));
+  if (favicon.getAttribute('href') !== nextURL) favicon.href = nextURL;
+}
+
+const swatches = [
+  ['Piparmētra','#58e5b3'],['Zaļš','#8fde76'],['Tirkīzs','#45d9e7'],
+  ['Zils','#66adff'],['Indigo','#818cf8'],['Violets','#b39bff'],
+  ['Rozā','#ff82ae'],['Koraļļu','#ff737a'],['Oranžs','#ff9f56'],['Dzeltens','#ffd260']
+];
+function colorChoices(mode, color) {
+  const id = mode+'-tab-color';
+  return `<div class="color-choices">
+    <div class="color-line">
+      <label for="${id}">Cilnes krāsa</label>
+      <label class="custom-swatch" title="Izvēlēties citu krāsu">
+        <span>${color.toUpperCase()}</span>
+        <input type="color" id="${id}" value="${color}" aria-label="Pielāgota cilnes krāsa">
+      </label>
+    </div>
+    <div class="swatches">${swatches.map(([label,hex])=>`
+      <button type="button" value="${hex}" style="--sample:${hex}" aria-label="${label}" title="${label}"
+        aria-pressed="${hex===color}" onclick="chooseColor(this)">${icon('check')}</button>`).join('')}
+    </div>
+  </div>`;
+}
+function chooseColor(button) {
+  const input = button.closest('.color-choices').querySelector('input');
+  input.value = button.value;
+  input.dispatchEvent(new Event('input',{bubbles:true}));
+}
+function previewColor(input) {
+  const palette = input.closest('.color-choices');
+  const hex = input.value.toLowerCase();
+  const accent = readableAccent(hex);
+  palette.querySelector('.custom-swatch span').textContent = hex.toUpperCase();
+  palette.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed',button.value===hex));
+  const panel = palette.closest('.tab-editor,form');
+  panel.style.setProperty('--preview',accent);
+  panel.querySelector('.icon-field').style.setProperty('--tone',accent);
+  if (panel.dataset.tabId === DATA.activeTab) {
+    document.documentElement.style.setProperty('--accent',accent);
+    document.querySelector('.tab-pill.active')?.style.setProperty('--tint',accent);
+  }
+}
+function editCurrentColor() {
+  openTabManager();
+  startEditTab(DATA.activeTab);
+  document.querySelector('.tab-editor')?.scrollIntoView({block:'nearest'});
+}
+
+
+document.querySelector(".theme-trigger").innerHTML=symbol("🎨");
 
 function tone(raw) {
   const hex = /^#[0-9a-f]{6}$/i.test(raw) ? raw : '#8794a9';
@@ -976,6 +1106,7 @@ document.querySelectorAll('[data-icon]').forEach(el => {
 });
 
 function renderTabs() {
+  applyAccent(tabTint(activeTab()));
   const el = document.getElementById('tabs-bar');
   el.innerHTML = DATA.tabs.map(t => {
     const active = t.id === DATA.activeTab;
@@ -1223,10 +1354,11 @@ function deleteEntryAndRefresh(y, m, d, entryId) {
 // TAB MANAGER
 // ═══════════════════════════════════════════════════════════════════════════
 function openTabManager() {
+  renderTabs();
   const itemsHtml = DATA.tabs.map(t => `
     <div class="mgr-item" id="tab-row-${t.id}">
       <span class="mgr-emoji" style="--tone:${tabTint(t)}" id="tab-emoji-${t.id}">${symbol(t.emoji)}</span>
-      <span class="mgr-color" id="tab-color-${t.id}" style="background:${t.color}"></span>
+      <button class="tab-sample" id="tab-color-${t.id}" style="--sample:${tabColor(t)}" title="Mainīt krāsu" aria-label="Mainīt krāsu • ${escHtml(t.name)}" onclick="startEditTab('${t.id}')"></button>
       <span class="mgr-name" id="tab-name-${t.id}">${escHtml(t.name)}</span>
       <button onclick="startEditTab('${t.id}')" title="Rediģēt" >${icon('edit')}</button>
       ${DATA.tabs.length > 1 ? `<button onclick="deleteTab('${t.id}')" title="Dzēst kalendāru">${icon("trash")}</button>` : ''}
@@ -1241,12 +1373,12 @@ function openTabManager() {
     <div class="mgr-list">${itemsHtml}</div>
     <div class="add-form">
       <h3>Jauns kalendārs</h3>
-      <form onsubmit="handleAddTab(event)">
+      <form onsubmit="handleAddTab(event)" style="--preview:#818cf8">
         <div class="mgr-add-row" style="margin-bottom:8px;">
           ${iconButton("new-tab-emoji","📅","#818cf8")}
           <input type="text" id="new-tab-name" placeholder="Nosaukums" required>
-          <input type="color" id="new-tab-color" value="#818cf8">
         </div>
+        ${colorChoices('new','#818cf8')}
         <button type="submit" class="btn">${icon('plus')} Pievienot</button>
       </form>
     </div>
@@ -1265,7 +1397,7 @@ function handleAddTab(e) {
   const name = document.getElementById('new-tab-name').value.trim();
   const color = document.getElementById('new-tab-color').value;
   const id = 'tab_' + Date.now();
-  DATA.tabs.push({ id, name, emoji, color });
+  DATA.tabs.push({ id, name, emoji, color, customColor:true });
   DATA.tabData[id] = {statusPresets:[{id:"bad",name:"Slikti",emoji:"🔴",color:"#991b1b"},{id:"ok",name:"OK",emoji:"🟡",color:"#a16207"},{id:"good",name:"Labi",emoji:"🟢",color:"#166534"},{id:"amazing",name:"Lieliski",emoji:"💖",color:"#9d174d"}],dayStatuses:{},items: [], months: {} };
   DATA.activeTab = id;
   saveData();
@@ -1288,7 +1420,7 @@ function deleteTab(tabId) {
 }
 
 function editor(kind, data) {
-  const name = {tab:'Tab',item:'Item',preset:'Preset'}[kind];
+  const name = {item:'Item',preset:'Preset'}[kind];
   return `
     ${iconButton("edit-"+kind+"-emoji",data.emoji,data.color)}
     <input type="text" id="edit-${kind}-name" value="${escHtml(data.name)}" aria-label="Nosaukums">
@@ -1301,9 +1433,23 @@ function editor(kind, data) {
 function startEditTab(tabId) {
   const tab = tabById(tabId);
   if (!tab) return;
+  // Only one editor at a time, so saving always targets the visible fields.
+  if (document.querySelector('.tab-editor')) openTabManager();
   const row = document.getElementById('tab-row-' + tabId);
   if (!row) return;
-  row.innerHTML = editor("tab", tab);
+  const color = tabColor(tab);
+  row.innerHTML = `<div class="tab-editor" data-tab-id="${escHtml(tab.id)}" style="--preview:${tabTint(tab)}">
+    <div class="mgr-add-row">
+      ${iconButton("edit-tab-emoji",tab.emoji,color)}
+      <input type="text" id="edit-tab-name" value="${escHtml(tab.name)}" aria-label="Nosaukums">
+    </div>
+    ${colorChoices('edit',color)}
+    <div class="color-actions">
+      <button class="cancel" type="button" onclick="openTabManager()">Atcelt</button>
+      <button class="save" type="button" onclick="saveEditTab('${tab.id}')">${icon('check')} Saglabāt</button>
+    </div>
+  </div>`;
+
 }
 
 function saveEditTab(tabId) {
@@ -1311,7 +1457,11 @@ function saveEditTab(tabId) {
   if (!tab) return;
   tab.emoji = document.getElementById('edit-tab-emoji').value.trim() || tab.emoji;
   tab.name = document.getElementById('edit-tab-name').value.trim() || tab.name;
-  tab.color = document.getElementById('edit-tab-color').value || tab.color;
+  const chosen = document.getElementById('edit-tab-color');
+  if (chosen.value !== chosen.defaultValue || chosen.dataset.picked) {
+    tab.color = chosen.value;
+    tab.customColor = true;
+  }
   saveData();
   showToast('"' + tab.name + '" atjaunināts! ✎');
   openTabManager();
@@ -1468,6 +1618,11 @@ picker.addEventListener('click',e=>{
 queryField.addEventListener('input',renderIconChoices);
 document.addEventListener('input',e=>{
   if (e.target.type!=='color') return;
+  if (e.target.closest('.color-choices')) {
+    e.target.dataset.picked = 'true';
+    previewColor(e.target);
+    return;
+  }
   const field = document.getElementById(e.target.id.replace(/-color$/,'-emoji'));
   if (field) field.style.setProperty('--tone',tone(e.target.value));
 });
